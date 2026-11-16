@@ -12,7 +12,7 @@
     root.dataset.theme = value;
     themeButton.setAttribute('aria-label', `Switch to ${value === 'dark' ? 'light' : 'dark'} theme`);
     themeLabel.textContent = value === 'dark' ? 'Lights off' : 'Lights on';
-    document.querySelector('meta[name="theme-color"]').content = value === 'dark' ? '#20221f' : '#faf9f6';
+    document.querySelector('meta[name="theme-color"]').content = value === 'dark' ? '#3e4039' : '#f2ead0';
   };
   // Two motion modes. The system's reduced-motion setting picks the default;
   // visitors can switch either way. Older saved values ('on'/'off') still work.
@@ -486,7 +486,7 @@
   }
 
   try {
-    console.log('%c✳ Hey, you found the console.', 'font: italic 15px Georgia, serif; color: #68724e');
+    console.log('%c✳ Hey, you found the console.', 'font: italic 15px Georgia, serif; color: #7d5137');
     console.log('Curious how this was built? Say hello: maulikchaudhary5@gmail.com');
   } catch { /* no console, no problem */ }
 })();
