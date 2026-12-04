@@ -10,7 +10,7 @@
   const motionAllowed = () => root.dataset.motion === 'full';
   function mount() {
     document.querySelectorAll('.avatar-button').forEach(button => {
-      const fallback = button.querySelector('img.avatar');
+      const fallback = button.querySelector('img.avatar, svg.avatar-fallback');
       if (!fallback || button.querySelector('.avatar-sketch')) return;
       const svg = document.createElementNS(namespace, 'svg');
       svg.setAttribute('viewBox', '0 0 640 640');
