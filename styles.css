@@ -425,3 +425,92 @@ html[data-motion="reduced"] .reveal-ready, html[data-motion="reduced"] .project-
   html:not([data-motion="full"]) .project-card:hover .illustration { transform: none; }
 }
 html[data-motion="reduced"] .project-card:hover .illustration { transform: none; }
+
+/* A few hand-drawn details, with room for the work to breathe. */
+.hero-word { position: relative; display: inline-block; }
+.hero-underline { position: absolute; left: -3%; bottom: -.17em; width: 106%; height: .32em; max-width: none; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; overflow: visible; }
+.doodle-accent { color: var(--accent); stroke: currentColor; }
+.hobby-illustration, .contact-doodle, .job-mark { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.hobby-illustration { display: block; width: 240px; height: 144px; color: var(--ink); stroke-width: 1.7; }
+.off-duty { margin-top: var(--s12); }
+.off-duty > .about-subhead { margin-top: 0; }
+.off-duty > p { max-width: 58ch; }
+.off-duty .hobby-buttons { margin-bottom: var(--s6); }
+.off-duty .segmented { display: flex; width: fit-content; max-width: 100%; gap: var(--s2); padding: var(--s1); background: var(--surface); border: 1px solid var(--line); }
+.off-duty .segmented button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-width: 44px; min-height: 44px; padding: var(--s2) var(--s3); border: 1px solid transparent; background: transparent; transition: background 180ms, border-color 180ms, color 180ms; }
+.off-duty .segmented button:hover { color: var(--ink); border-color: var(--line); }
+.off-duty .segmented button[aria-pressed="true"] { color: var(--paper); border-color: var(--ink); background: var(--ink); }
+.off-duty .segmented button[aria-pressed="true"] .interest-icon { color: inherit; }
+.interest-icon { flex: 0 0 20px; }
+.interest-scene { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: var(--s8); min-height: 192px; padding: var(--s6); border-radius: 8px; background: var(--surface); }
+.interest-art { display: grid; place-items: center; width: 240px; height: 144px; max-width: 100%; }
+.interest-caption { min-width: 0; }
+.interest-caption .eyebrow { margin-bottom: var(--s3); }
+.interest-caption .hobby-note { min-height: 4.95em; margin: 0; color: var(--body); }
+.contact .section-heading { position: relative; padding-right: 168px; }
+.contact-doodle { position: absolute; right: 0; top: 0; display: block; width: 144px; height: 100px; color: var(--muted); stroke-width: 1.7; pointer-events: none; }
+
+/* The latest chapter leads, with existing Tekion detail just below it. */
+.job-entry + .job-entry { margin-top: var(--s12); padding-top: var(--s12); border-top: 1px solid var(--line); }
+.job-entry-fynd { border-top: 2px solid var(--accent); padding-top: var(--s6); }
+.job-heading { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s4); margin-bottom: var(--s6); }
+.job-heading > div { flex: 1; min-width: 0; }
+.job-heading .eyebrow { color: var(--muted); margin-bottom: var(--s1); }
+.job-heading h3 { margin: 0; }
+.job-date { color: var(--muted); font-size: var(--fs-small); font-weight: 400; line-height: 1.5; white-space: nowrap; }
+.job-mark { flex: 0 0 56px; width: 56px; height: 56px; color: var(--accent); stroke-width: 1.6; }
+.job-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); list-style: none; padding: 0; margin: var(--s6) 0 0; }
+.job-projects > li { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-left: var(--s4); margin: 0; border-left: 1px solid var(--line); }
+.job-projects > li > strong { display: block; color: var(--ink); margin-bottom: var(--s2); }
+.job-projects p { margin-bottom: var(--s2); }
+.job-projects a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: var(--fs-small); font-weight: 500; line-height: 1.5; margin-top: auto; }
+.job-entry-tekion .experience-grid { margin-top: var(--s6); }
+.job-entry .experience-card h3, .job-entry .experience-card h4 { color: var(--ink); font-size: var(--fs-lead); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; margin: 0 0 var(--s3); }
+
+/* Sketch once on arrival or selection. The finished lines are the default. */
+.draw-line { stroke-dashoffset: 0; }
+.is-sketching .draw-line { stroke-dasharray: 1; animation: personal-sketch 950ms ease-out both; }
+.is-sketching .draw-line:nth-child(2n) { animation-delay: 90ms; }
+.is-sketching .draw-line:nth-child(3n) { animation-delay: 160ms; }
+.is-sketching .doodle-bob { transform-box: fill-box; transform-origin: center; animation: personal-bob 2.4s ease-in-out 1; }
+.is-sketching .doodle-turn { transform-box: fill-box; transform-origin: center; animation: personal-turn 2.8s ease-in-out 1; }
+.is-sketching .doodle-steam { transform-box: fill-box; transform-origin: center; animation: personal-steam 2.4s ease-in-out 1; }
+@keyframes personal-sketch { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes personal-bob { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-4px); } }
+@keyframes personal-turn { from { transform: rotate(-8deg); } 60% { transform: rotate(10deg); } to { transform: rotate(0); } }
+@keyframes personal-steam { 0%, 100% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-5px); opacity: .5; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .hero-word:hover .hero-underline { animation: personal-bob 1.8s ease-in-out 1; }
+}
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .interest-scene { grid-template-columns: 176px minmax(0, 1fr); gap: var(--s6); padding: var(--s4); }
+  .interest-art, .hobby-illustration { width: 176px; height: 116px; }
+  .contact .section-heading { padding-right: 0; }
+  .contact-doodle { position: static; width: 120px; height: 72px; margin-top: var(--s4); }
+}
+@media (max-width: 639px) {
+  .off-duty .segmented { padding: var(--s1); }
+  .off-duty .segmented button { flex: 1 1 auto; }
+  .interest-scene { grid-template-columns: 1fr; justify-items: start; gap: var(--s4); padding: var(--s6); }
+  .interest-art { width: 200px; height: 120px; }
+  .hobby-illustration { width: 200px; height: 120px; }
+  .interest-caption { width: 100%; }
+  .interest-caption .eyebrow { margin-bottom: var(--s2); }
+  .interest-caption .hobby-note { min-height: 6.6em; }
+  .contact .section-heading { padding-right: 0; }
+  .contact-doodle { position: static; width: 120px; height: 72px; margin-top: var(--s4); }
+  .job-heading { gap: var(--s3); }
+  .job-mark { width: 44px; height: 44px; flex-basis: 44px; }
+  .job-projects { grid-template-columns: 1fr; gap: var(--s6); }
+  .job-entry + .job-entry { margin-top: var(--s8); padding-top: var(--s8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .is-sketching .draw-line { stroke-dasharray: none; stroke-dashoffset: 0; }
+  html:not([data-motion="full"]) .is-sketching .doodle-bob,
+  html:not([data-motion="full"]) .is-sketching .doodle-turn,
+  html:not([data-motion="full"]) .is-sketching .doodle-steam { animation: none; transform: none; opacity: 1; }
+}
+html[data-motion="reduced"] .is-sketching .draw-line { stroke-dasharray: none; stroke-dashoffset: 0; }
+html[data-motion="reduced"] .is-sketching .doodle-bob,
+html[data-motion="reduced"] .is-sketching .doodle-turn,
+html[data-motion="reduced"] .is-sketching .doodle-steam { animation: none; transform: none; opacity: 1; }

@@ -233,11 +233,45 @@
     cooking: 'Chhole and rice or a proper dal-tadka. Measurements are approximate. The ghee is not.',
     philosophy: 'Currently accepting questions that lead to even more questions.'
   };
-  document.querySelectorAll('[data-interest]').forEach(button => button.addEventListener('click', () => {
-    document.querySelectorAll('[data-interest]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  const interestButtons = [...document.querySelectorAll('[data-interest]')];
+  function sketch(element) {
+    if (!element || !fullMotion()) return;
+    element.classList.remove('is-sketching');
+    requestAnimationFrame(() => {
+      if (fullMotion() && !element.hasAttribute('hidden')) element.classList.add('is-sketching');
+    });
+  }
+  interestButtons.forEach(button => button.addEventListener('click', () => {
+    interestButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     const note = document.querySelector('.hobby-note');
     if (note) note.textContent = interestText[button.dataset.interest] || '';
+    document.querySelectorAll('.hobby-illustration').forEach(illustration => {
+      const active = illustration.dataset.scene === button.dataset.interest;
+      illustration.toggleAttribute('hidden', !active);
+      if (active) sketch(illustration);
+      else illustration.classList.remove('is-sketching');
+    });
   }));
+  interestButtons.forEach((button, index) => button.addEventListener('keydown', event => {
+    const next = event.key === 'ArrowRight' ? (index + 1) % interestButtons.length
+      : event.key === 'ArrowLeft' ? (index - 1 + interestButtons.length) % interestButtons.length
+      : event.key === 'Home' ? 0 : event.key === 'End' ? interestButtons.length - 1 : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    interestButtons[next].focus({preventScroll:true});
+    interestButtons[next].click();
+  }));
+  // Draw once as each illustration arrives. The static artwork works without JS.
+  if ('IntersectionObserver' in window) {
+    const drawingObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.target.hasAttribute('hidden')) return;
+        sketch(entry.target);
+        drawingObserver.unobserve(entry.target);
+      });
+    }, {threshold:0.1});
+    document.querySelectorAll('.draw-on-view').forEach(el => drawingObserver.observe(el));
+  }
   let copyTimer;
   document.querySelectorAll('.copy-button').forEach(button => button.addEventListener('click', async () => {
     const status = document.querySelector('.copy-status');

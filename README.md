@@ -14,13 +14,13 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 
 ## Content and files
 
-- `index.html`: hero, selected work, Tekion experience, about and contact.
+- `index.html`: hero, selected work, Fynd and Tekion experience, about and contact.
 - `work/floorplan3d/index.html`: FloorPlan3D case study.
 - `work/trends-store-digital-twin/index.html`: Trends Store Digital Twin case study.
 - `work/ey-tax-intelligence/index.html`: EY tax intelligence case study.
 - `work/tableau-retail-dashboard/index.html`: Tableau retail dashboard case study.
 - `styles.css`: type scale, spacing, responsive layout and light/dark colours.
-- `script.js`: mobile navigation, theme/motion preferences, hobbies and email copying.
+- `script.js`: mobile navigation, theme/motion preferences, illustrated hobbies and email copying.
 - `avatar-sketch.js`: the outline portrait and its delayed drawing animation.
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
 - `assets/maulik-chaudhary-resume.pdf`: the existing résumé.
@@ -44,5 +44,7 @@ Keep copy free of Oxford commas and em dashes. Keep metric sample sizes and the 
 GitHub Pages serves the repository root from `master`. Pushing changes to `master` updates the live site after the Pages deployment completes. Keep `.nojekyll`, the case-study directories and local assets in the published root. No separate build command is required.
 
 Theme follows the operating system on the first visit, then remembers an explicit choice. Reduced motion is automatic unless the visitor overrides it. Core content and links remain available without JavaScript.
+
+The hobby scenes use inline outline SVGs with finite drawing animations. Visitors can select a scene with its button or the arrow keys. The panel reserves space so the page does not jump between interests. The first illustration is visible without JavaScript and the motion setting also controls the new artwork.
 
 Confirmed project roles: Maulik was the sole engineer for FloorPlan3D. Trends Store Digital Twin was a team project, with his work covering calibration, tracking, 3D reconstruction and the replay viewer.
