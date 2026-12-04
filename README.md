@@ -1,48 +1,47 @@
-# Maulik’s corner of the internet
+# Maulik Chaudhary's portfolio
 
-A complete, build-free portfolio: plain HTML, CSS and JavaScript, with all visual assets and the attached résumé included.
+A static portfolio at [const-variable.github.io](https://const-variable.github.io/), built with plain HTML, CSS and JavaScript. There is no build step, package install or server-side dependency.
 
-## Open it
+## Preview locally
 
-Unzip the archive and open `portfolio/index.html` in a browser. Keep the folder together so the styles, scripts, avatar and résumé remain available.
-
-No npm install, framework, account, API key or build step is required. The page and portrait animation work offline. Email, GitHub, LinkedIn and Jio Institute links naturally need an internet connection.
-
-For a local HTTP preview, run this from the `portfolio` folder if Python 3 is installed:
+Run this from the repository root:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://localhost:8000`.
+Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the case-study directories at their normal URLs.
 
-## What’s included
+## Content and files
 
-- `index.html` — biography, AI/data projects, Tekion work, interests, notebook and contact links.
-- `styles.css` — responsive layout, light/dark themes and animation styles.
-- `script.js` — theme and motion preferences, interests, email copying, scroll progress and small interactions.
-- `avatar-sketch.js` — self-contained SVG portrait drawing animation, with a short arrival delay and click-to-replay.
-- `assets/avatar-outline.png` — transparent, outline-only portrait fallback.
-- `assets/avatar-outline.svg` — editable vector version of the portrait.
-- `assets/maulik-chaudhary-resume.pdf` — the supplied résumé, copied without modification.
-- `assets/favicon.svg` — small monogram icon.
-- `assets/og-image.png` — 1200×630 preview card for LinkedIn and other link previews. The `og:image` tag points to `https://const-variable.github.io/assets/og-image.png`; change it in `index.html` if the site is hosted elsewhere.
+- `index.html`: hero, selected work, Tekion experience, about and contact.
+- `work/floorplan3d/index.html`: FloorPlan3D case study.
+- `work/trends-store-digital-twin/index.html`: Trends Store Digital Twin case study.
+- `work/ey-tax-intelligence/index.html`: EY tax intelligence case study.
+- `work/tableau-retail-dashboard/index.html`: Tableau retail dashboard case study.
+- `styles.css`: type scale, spacing, responsive layout and light/dark colours.
+- `script.js`: mobile navigation, theme/motion preferences, hobbies and email copying.
+- `avatar-sketch.js`: the outline portrait and its delayed drawing animation.
+- `assets/work/`: optimised project images and future recordings.
+- `assets/maulik-chaudhary-resume.pdf`: the existing résumé.
+- `sitemap.xml` and `robots.txt`: search indexing metadata.
 
-Small touches added in v2 (all switch off with the Motion toggle or the system's reduced-motion setting): pencil underlines under section titles, a hand-drawn loop around the interview count, a self-drawing career timeline, live local time in the "Right now" note, a doodle for each interest, a connect-the-dots sketch in the notebook, asterisks that turn as you scroll, a small burst when the email is copied and an easter egg (type "hello").
-- `.nojekyll` — keeps GitHub Pages compatible with the static files.
+Inter and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/`, with their licence files. The Latin font is preloaded and fonts use `font-display: swap`. Font Awesome and external font services are not required.
 
-The sketch respects the operating system’s reduced-motion preference and the page’s Motion control. Light/dark and motion choices are remembered when browser storage is available. Content and links remain usable without JavaScript.
+## Content maintenance
 
-## Edit it
+See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Visible TODOs identify information still needed. Testimonials and the call-booking link stay hidden while empty. The notebook stays disabled until there is a real post.
 
-Change copy and links directly in `index.html`. Theme colors are CSS variables at the start of `styles.css`. Interest responses live in the `interests` object in `script.js`. Replace the résumé PDF while keeping its filename to preserve both résumé links.
+FloorPlan3D's demo uses a temporary ngrok address. Update both its homepage card and case-study link if that address changes. Add a real recording at `assets/work/floorplan3d-demo.mp4` before enabling the muted looping video fallback.
 
-Company projects carry a short NDA note in place of links. Other write-ups without public URLs are marked “More stuff coming in…”. There are no fake project destinations or form submissions.
+Only publish Trends CCTV images or footage with faces blurred and client approval confirmed. The current portfolio uses the store-layout image rather than CCTV footage. The reminder also appears in the case-study source.
 
-## Hosting later
+Keep copy free of Oxford commas and em dashes. Keep metric sample sizes and the store replay's pilot status visible when editing. Update page titles, descriptions and social metadata alongside content changes.
 
-These files are ready for static hosting, including GitHub Pages. When you decide to publish, place the contents of `portfolio/` in your repository’s publishing folder, preserving the `assets/` directory. Nothing has been pushed or published as part of this delivery.
+## Deployment
 
-## Verification
+GitHub Pages serves the repository root from `master`. Pushing changes to `master` updates the live site after the Pages deployment completes. Keep `.nojekyll`, the case-study directories and local assets in the published root. No separate build command is required.
 
-JavaScript syntax, local asset references, section anchors, portrait data, contrast, archive integrity and résumé checksum were checked. A live browser preview could not be run in this session because local serving was restricted. Please preview in your browser before publishing.
+Theme follows the operating system on the first visit, then remembers an explicit choice. Reduced motion is automatic unless the visitor overrides it. Core content and links remain available without JavaScript.
+
+Confirmed project roles: Maulik was the sole engineer for FloorPlan3D. Trends Store Digital Twin was a team project, with his work covering calibration, tracking, 3D reconstruction and the replay viewer.
