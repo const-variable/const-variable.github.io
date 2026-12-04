@@ -239,6 +239,90 @@ footer p { font-size: var(--fs-small); }
 .reveal-ready { transform: translateY(8px); transition: transform 240ms ease; }
 .reveal-ready.is-visible { transform: none; }
 
+/* Styling pass 2: project illustrations, stack chips, stat tiles and quieter details. */
+.project-art { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: 5px 5px 0 0; }
+.illustration { display: block; width: 100%; height: 100%; fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
+.project-card:hover .illustration { transform: scale(1.02); }
+.il-ink { stroke: var(--ink); }
+.il-muted { stroke: var(--muted); }
+.il-accent { stroke: var(--accent); }
+.il-thick { stroke-width: 1.8; }
+.il-paper { fill: var(--paper); }
+.il-surface { fill: var(--surface); }
+.il-wash { fill: var(--accent-wash); }
+.il-accent-fill { fill: var(--accent); }
+.il-shade { fill: color-mix(in srgb, var(--paper) 90%, var(--ink)); }
+.il-bar { fill: color-mix(in srgb, var(--muted) 30%, var(--paper)); }
+.il-dot { fill: var(--line); }
+.il-soft { opacity: .25; }
+.il-cone { fill: var(--accent); opacity: .14; }
+.il-ray { stroke-dasharray: 2 3; opacity: .7; }
+.il-trail, .il-flow { stroke-dasharray: 4 3; }
+.il-label { fill: var(--muted); stroke: none; font: 600 7px/1 Inter, sans-serif; letter-spacing: .08em; }
+.project-card:hover .il-trail, .project-card:hover .il-flow { animation: il-dash 1.2s linear infinite; }
+.project-card:hover .il-rec { animation: il-blink 1.2s steps(2, start) infinite; }
+@keyframes il-dash { to { stroke-dashoffset: -14; } }
+@keyframes il-blink { to { opacity: .2; } }
+.featured-art { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); border-radius: 2px; }
+.case-image.case-art { width: 100%; margin-left: 0; transform: none; }
+.case-art .project-art { border: 1px solid var(--line); border-radius: 4px; }
+
+/* Stack chips: filled means label, outlined means button. */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 var(--s4); }
+.chips li { margin: 0; }
+.chip { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid transparent; border-radius: 999px; background: var(--surface); color: var(--body); font-size: var(--fs-eyebrow); font-weight: 500; line-height: 1; white-space: nowrap; }
+.chip--primary { background: var(--accent-wash); color: var(--accent-hover); }
+.chip--more { background: transparent; border-color: var(--line); color: var(--muted); }
+.chips--learning .chip { background: transparent; border: 1px dashed color-mix(in srgb, var(--muted) 55%, var(--paper)); color: var(--muted); }
+.case-hero .chips { margin-bottom: var(--s6); }
+.skills-row { align-items: center; }
+.skills-row dd .chips, .stack .chips { margin: 0; }
+.stack { display: grid; gap: 0; margin: 0; }
+.stack-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s4); align-items: center; padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.stack-row:first-child { border-top: 1px solid var(--line); }
+.case-section .stack dt { color: var(--muted); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.case-section .stack dd { color: inherit; }
+
+/* Cards: quieter eyebrows, short summaries, stat tiles, one action row. */
+.card-body .eyebrow { color: var(--muted); }
+.card-summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-metrics { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+.card-metrics > div { display: flex; flex-direction: column; gap: var(--s1); padding-inline: var(--s3); border-left: 1px solid var(--line); }
+.card-metrics > div:first-child { padding-left: 0; border-left: 0; }
+.card-metrics dt { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; }
+.card-metrics dd { font-size: var(--fs-eyebrow); line-height: 1.4; }
+.card-actions { align-items: center; justify-content: space-between; width: 100%; }
+.read-case { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink); font-size: var(--fs-small); font-weight: 600; line-height: 1.5; }
+.card-actions .button-small { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); text-decoration: none; }
+.card-actions .button-small:hover, .card-actions .button-small:focus-visible { border-color: var(--ink); color: var(--ink); }
+@media (pointer: coarse) { .card-actions .button-small, .read-case { min-height: 44px; } }
+
+/* Experience as a timeline. */
+.experience-grid { position: relative; gap: 0; padding-left: var(--s8); margin-top: var(--s8); }
+.experience-grid::before { content: ""; position: absolute; left: 3px; top: .6em; bottom: var(--s8); width: 1px; background: var(--line); }
+.experience-card { position: relative; border-top: 0; padding: 0 0 var(--s8); }
+.experience-card::before { content: ""; position: absolute; left: calc(-1 * var(--s8)); top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1.5px var(--accent); }
+.seniority-callout { margin-top: 0; }
+.worked-with { gap: var(--s4) var(--s6); }
+.worked-with span { font-size: var(--fs-body); font-weight: 600; letter-spacing: -.02em; }
+
+/* About rhythm and a segmented control for interests. */
+.about-subhead { margin-top: var(--s12); margin-bottom: var(--s3); }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.segmented button { border: 0; border-radius: 4px; background: transparent; color: var(--muted); white-space: nowrap; }
+.segmented button:hover { color: var(--ink); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* Sidebar: a left bar marks the current section. */
+.sidebar .navigation a { position: relative; text-decoration-color: transparent; }
+.sidebar .navigation a:hover { text-decoration-color: var(--line); }
+.sidebar .navigation a[aria-current="location"] { text-decoration-color: transparent; font-weight: 500; }
+.sidebar .navigation a[aria-current="location"]::before { content: ""; position: absolute; left: -12px; top: 50%; width: 2px; height: 16px; transform: translateY(-50%); background: var(--accent); }
+
+/* Screenshots glare less against the dark page. */
+:root[data-theme="dark"] .case-image img { filter: brightness(.92); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .case-image img { filter: brightness(.92); } }
+
 @media (min-width: 1024px) and (max-width: 1279px) {
   .site-shell { column-gap: var(--s12); }
   .hero { grid-template-columns: minmax(0, 1fr) 160px; gap: 0 var(--s4); }
@@ -319,3 +403,25 @@ footer p { font-size: var(--fs-small); }
 html[data-motion="reduced"] { scroll-behavior: auto; }
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
 html[data-motion="reduced"] .reveal-ready, html[data-motion="reduced"] .project-card:hover, html[data-motion="reduced"] .project-card:focus-within { transform: none; }
+
+/* Styling pass 2: small-screen and reduced-motion overrides. */
+@media (max-width: 1023px) {
+  .featured-mini .featured-art { width: 104px; flex: 0 0 104px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .featured-mini .featured-art { width: 112px; flex: 0 0 112px; }
+}
+@media (max-width: 639px) {
+  .card-metrics { grid-template-columns: none; }
+  .card-metrics > div { display: flex; grid-template-columns: none; padding-inline: var(--s2); }
+  .card-metrics dt { font-size: 1.125rem; }
+  .experience-grid { padding-left: var(--s6); }
+  .experience-card::before { left: calc(-1 * var(--s6)); }
+  .stack-row { grid-template-columns: 1fr; gap: var(--s2); }
+  .segmented { display: flex; flex-wrap: wrap; }
+  .segmented button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .project-card:hover .illustration { transform: none; }
+}
+html[data-motion="reduced"] .project-card:hover .illustration { transform: none; }

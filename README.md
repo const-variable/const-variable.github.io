@@ -22,7 +22,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `styles.css`: type scale, spacing, responsive layout and light/dark colours.
 - `script.js`: mobile navigation, theme/motion preferences, hobbies and email copying.
 - `avatar-sketch.js`: the outline portrait and its delayed drawing animation.
-- `assets/work/`: optimised project images and future recordings.
+- `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
 - `assets/maulik-chaudhary-resume.pdf`: the existing résumé.
 - `sitemap.xml` and `robots.txt`: search indexing metadata.
 
@@ -30,7 +30,7 @@ Inter and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/font
 
 ## Content maintenance
 
-See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Visible TODOs identify information still needed. Testimonials and the call-booking link stay hidden while empty. The notebook stays disabled until there is a real post.
+See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Missing facts are kept as HTML comments starting with `TODO`, never as visible text. Testimonials and the call-booking link stay hidden while empty. The notebook stays disabled until there is a real post.
 
 FloorPlan3D's demo uses a temporary ngrok address. Update both its homepage card and case-study link if that address changes. Add a real recording at `assets/work/floorplan3d-demo.mp4` before enabling the muted looping video fallback.
 
