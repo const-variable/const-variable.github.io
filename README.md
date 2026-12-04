@@ -25,6 +25,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
 - `assets/maulik-chaudhary-resume.pdf`: the existing résumé.
 - `sitemap.xml` and `robots.txt`: search indexing metadata.
+- `docs/`: the case-study copy and the two design-review prompts used for the redesign (not linked from the site; excluded in `robots.txt`).
 
 Inter and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/`, with their licence files. The Latin font is preloaded and fonts use `font-display: swap`. Font Awesome and external font services are not required.
 
