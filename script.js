@@ -23,7 +23,7 @@
       if (label) label.textContent = value === 'dark' ? 'Dark theme' : 'Light theme';
     });
     const color = document.querySelector('meta[name="theme-color"]');
-    if (color) color.content = value === 'dark' ? '#1A1D46' : '#F4F0EB';
+    if (color) color.content = value === 'dark' ? '#1A1D46' : '#FAF8F5';
   }
   function applyMotion(value) {
     root.dataset.motion = value;
