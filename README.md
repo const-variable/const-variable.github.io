@@ -23,7 +23,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `script.js`: mobile navigation, theme/motion preferences, illustrated hobbies and email copying.
 - `avatar-sketch.js`: the outline portrait and its delayed drawing animation.
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
-- `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. Its top bar links back to the portfolio and downloads the PDF.
+- `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. Its top bar links back to the portfolio and downloads the PDF. It is a one-page résumé targeted at AI engineer and applied ML roles; every point follows verb + what + scale + how + result.
 - `assets/maulik-chaudhary-resume.pdf`: the downloadable résumé, generated from `resume/index.html`. After editing the HTML, run `node resume/build-pdf.js` (needs Playwright) so the PDF matches the page. Keep it general: no institute logos, no photo and no phone number.
 - `sitemap.xml` and `robots.txt`: search indexing metadata.
 - `docs/`: the case-study copy and the two design-review prompts used for the redesign (not linked from the site; excluded in `robots.txt`).

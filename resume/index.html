@@ -33,32 +33,39 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #d9d4cd; }
-body { font: 400 9.1pt/1.48 Inter, -apple-system, "Segoe UI", sans-serif; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 8.6pt/1.42 Inter, -apple-system, "Segoe UI", sans-serif; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 a { color: inherit; text-decoration: none; }
-.page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper); display: grid; grid-template-columns: var(--side) 1fr; grid-template-rows: max-content minmax(0, 1fr); overflow: hidden; position: relative; box-shadow: 0 2px 18px rgba(26,29,70,.15); }
+.page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper); display: grid; grid-template-columns: var(--side) 1fr; grid-template-rows: max-content max-content minmax(0, 1fr); overflow: hidden; position: relative; box-shadow: 0 2px 18px rgba(26,29,70,.15); }
 @media print { html, body { background: none; } .page { margin: 0; box-shadow: none; break-after: page; } .page:last-child { break-after: auto; } }
 
 /* Header band */
-.masthead { grid-column: 1 / -1; background: var(--ink); color: var(--paper); padding: 11mm 13mm 9mm; position: relative; overflow: hidden; }
+.masthead { grid-column: 1 / -1; background: var(--ink); color: var(--paper); padding: 8mm 13mm 6.5mm; position: relative; overflow: hidden; }
 .masthead::after { content: ""; position: absolute; right: -22mm; top: -30mm; width: 78mm; height: 78mm; border-radius: 50%; border: 1.2pt solid rgba(213,176,176,.45); }
 .masthead::before { content: ""; position: absolute; right: 8mm; top: 14mm; width: 40mm; height: 40mm; border-radius: 50%; background: rgba(213,176,176,.16); }
-.monogram { position: absolute; right: 18mm; top: 11mm; width: 20mm; height: 20mm; border-radius: 50%; border: 1pt solid var(--rose); display: grid; place-items: center; font-weight: 600; font-size: 13pt; letter-spacing: .06em; color: var(--rose); z-index: 1; }
+.monogram { position: absolute; right: 18mm; top: 9mm; width: 20mm; height: 20mm; border-radius: 50%; border: 1pt solid var(--rose); display: grid; place-items: center; font-weight: 600; font-size: 13pt; letter-spacing: .06em; color: var(--rose); z-index: 1; }
 .masthead h1 { margin: 0; font-size: 26pt; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
 .masthead h1 span { font-weight: 300; }
 .role { margin: 2.2mm 0 0; font-size: 10.5pt; color: var(--rose); font-weight: 500; letter-spacing: .01em; }
-.contact { display: grid; grid-template-columns: max-content max-content; gap: 1.8mm 9mm; margin: 5mm 0 0; padding: 0; list-style: none; font-size: 8.2pt; color: #E4E0E8; position: relative; z-index: 1; }
+.contact { display: grid; grid-template-columns: max-content max-content; gap: 1.4mm 9mm; margin: 3.6mm 0 0; padding: 0; list-style: none; font-size: 8.2pt; color: #E4E0E8; position: relative; z-index: 1; }
 .contact li { display: flex; align-items: center; gap: 1.6mm; }
 .contact svg { width: 3.2mm; height: 3.2mm; stroke: var(--rose); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mini-head { grid-column: 1 / -1; background: var(--ink); color: var(--paper); padding: 4.5mm 13mm; display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; }
 .mini-head strong { font-weight: 600; letter-spacing: .02em; }
 .mini-head span { color: var(--rose); font-size: 8pt; }
 
+/* Summary band */
+.summary-band { grid-column: 1 / -1; background: var(--wash); padding: 4mm 13mm; border-bottom: 1px solid var(--line); }
+.summary-band h2 { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 700; margin: 0 0 1.6mm; }
+.summary-band p { margin: 0; font-size: 8.8pt; line-height: 1.5; color: var(--body); }
+.summary-band strong { color: var(--ink); font-weight: 600; }
+.target { display: inline-block; margin-top: 2.2mm; font-size: 8pt; font-weight: 600; color: var(--paper); background: var(--ink); padding: .8mm 3mm; border-radius: 3mm; }
+
 /* Sidebar */
-aside { background: var(--surface); padding: 8mm 7mm 8mm 9mm; border-right: 1px solid var(--line); }
+aside { background: var(--surface); padding: 6mm 7mm 6mm 9mm; border-right: 1px solid var(--line); }
 aside h2, .main-col h2 { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 700; margin: 0 0 3mm; display: flex; align-items: center; gap: 2.4mm; }
 aside h2::before, .main-col h2::before { content: ""; width: 2.2mm; height: 2.2mm; background: var(--rose); border-radius: 50%; flex: none; }
 .main-col h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-aside section + section { margin-top: 7mm; }
+aside section + section { margin-top: 5mm; }
 .stats { display: grid; gap: 2.4mm; }
 .stat { background: var(--paper); border: 1px solid var(--line); border-left: 2.4pt solid var(--rose); border-radius: 1.6mm; padding: 2.4mm 3mm; }
 .stat b { display: block; font-size: 15pt; line-height: 1; color: var(--ink); font-weight: 700; letter-spacing: -.02em; }
@@ -69,7 +76,7 @@ aside section + section { margin-top: 7mm; }
 .chips li { font-size: 7.2pt; padding: .7mm 2mm; border-radius: 3mm; background: var(--paper); border: 1px solid var(--line); color: var(--body); }
 .chips li.hl { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .edu { position: relative; padding-left: 4mm; border-left: 1px solid var(--rose); }
-.edu div + div { margin-top: 3.4mm; }
+.edu div + div { margin-top: 2.6mm; }
 .edu div::before { content: ""; position: absolute; left: -1.15mm; width: 2.1mm; height: 2.1mm; border-radius: 50%; background: var(--surface); border: 1pt solid var(--ink); margin-top: .8mm; }
 .edu b { display: block; color: var(--ink); font-weight: 600; font-size: 8.4pt; }
 .edu span { display: block; font-size: 7.6pt; }
@@ -79,19 +86,19 @@ aside section + section { margin-top: 7mm; }
 .plain b { color: var(--ink); font-weight: 600; }
 
 /* Main column */
-.main-col { padding: 8mm 12mm 8mm 9mm; }
-.main-col section + section { margin-top: 7mm; }
+.main-col { padding: 6mm 12mm 6mm 8mm; }
+.main-col section + section { margin-top: 5mm; }
 .summary { margin: 0; font-size: 9pt; line-height: 1.55; color: var(--body); }
 .summary strong { color: var(--ink); font-weight: 600; }
-.entry + .entry { margin-top: 4.4mm; }
+.entry + .entry { margin-top: 2.8mm; }
 .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
 .entry h3 { margin: 0; font-size: 9.6pt; color: var(--ink); font-weight: 600; }
 .entry h3 span { font-weight: 400; color: var(--muted); }
 .date { font-size: 7.4pt; font-weight: 600; color: var(--ink); background: var(--wash); padding: .6mm 2.2mm; border-radius: 3mm; white-space: nowrap; }
 .tag { display: inline-block; font-size: 6.8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .6mm; }
-.entry ul { margin: 1.6mm 0 0; padding: 0; list-style: none; }
+.entry ul { margin: 1.2mm 0 0; padding: 0; list-style: none; }
 .entry li { position: relative; padding-left: 3.6mm; }
-.entry li + li { margin-top: 1mm; }
+.entry li + li { margin-top: .7mm; }
 .entry li::before { content: ""; position: absolute; left: .4mm; top: 1.9mm; width: 1.4mm; height: 1.4mm; border-radius: 50%; border: 1pt solid var(--rose); }
 .entry li strong { color: var(--ink); font-weight: 600; }
 .entry p { margin: 1.4mm 0 0; }
@@ -129,6 +136,7 @@ aside section + section { margin-top: 7mm; }
   .monogram, .masthead::before, .masthead::after { display: none; }
   .contact { grid-template-columns: 1fr; }
   .mini-head { display: none; }
+  .summary-band { padding: 20px; }
   .main-col { order: 1; padding: 24px 20px; }
   aside { order: 2; padding: 24px 20px; border-right: 0; border-top: 1px solid var(--line); }
   .entry-head { flex-wrap: wrap; gap: 4px 12px; }
@@ -150,12 +158,11 @@ aside section + section { margin-top: 7mm; }
 </nav>
 
 <main id="resume">
-<!-- ================= PAGE 1 ================= -->
 <div class="page">
   <header class="masthead">
     <div class="monogram" aria-hidden="true">MC</div>
     <h1>Maulikkumar <span>Chaudhary</span></h1>
-    <p class="role">Senior Software Engineer · Applied AI &amp; Machine Learning</p>
+    <p class="role">AI Engineer · Applied Machine Learning · Full-stack Products</p>
     <ul class="contact">
       <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:maulikchaudhary5@gmail.com">maulikchaudhary5@gmail.com</a></li>
       <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://const-variable.github.io/">const-variable.github.io</a></li>
@@ -164,95 +171,32 @@ aside section + section { margin-top: 7mm; }
     </ul>
   </header>
 
+  <section class="summary-band" aria-label="Profile">
+    <h2>Profile</h2>
+    <p><strong>4+ years as a software engineer in automotive retail software</strong>, shipping React and Next.js products used by 300+ dealerships at Tekion. Owned frontend architecture, a mobile app launch and technical hiring, bringing <strong>production discipline, API and data-flow design and mentoring</strong>. The PGP in AI &amp; Data Science added machine learning, statistics and GenAI, applied in a <strong>computer-vision internship at Fynd</strong> and a <strong>live LLM project for EY India</strong>.</p>
+    <span class="target">Seeking AI engineer and applied ML roles building data-driven products</span>
+  </section>
+
   <aside>
-    <section>
-      <h2>At a glance</h2>
-      <div class="stats">
-        <div class="stat"><b>4+ yrs</b><span>Shipping production web and mobile apps</span></div>
-        <div class="stat"><b>300+</b><span>Dealerships served by systems I built</span></div>
-        <div class="stat"><b>200+</b><span>Frontend technical interviews conducted</span></div>
-      </div>
-    </section>
     <section>
       <h2>Skills</h2>
-      <div class="skill-group"><h3>Frontend</h3><ul class="chips">
-        <li class="hl">React</li><li class="hl">Next.js</li><li>React Native</li><li class="hl">JavaScript ES6+</li><li>HTML5</li><li>CSS3</li><li>CSS Modules</li>
+      <div class="skill-group"><h3>Machine learning &amp; AI</h3><ul class="chips">
+        <li class="hl">Python</li><li class="hl">PyTorch</li><li>OpenCV</li><li>Object detection</li><li>Tracking</li><li class="hl">LLMs</li><li>Embeddings</li><li>Semantic search</li>
       </ul></div>
-      <div class="skill-group"><h3>Backend &amp; data</h3><ul class="chips">
-        <li>Node.js</li><li>PostgreSQL</li><li>SQL</li><li>REST APIs</li><li>Laravel</li><li>Tableau</li>
+      <div class="skill-group"><h3>Engineering</h3><ul class="chips">
+        <li class="hl">React</li><li class="hl">Next.js</li><li>JavaScript</li><li>React Native</li><li>Node.js</li><li>FastAPI</li><li>REST APIs</li><li>Three.js</li>
       </ul></div>
-      <div class="skill-group"><h3>AI &amp; ML</h3><ul class="chips">
-        <li class="hl">Python</li><li>PyTorch</li><li>OpenCV</li><li>YOLO</li><li>COLMAP</li><li>LLM pipelines</li><li>Embeddings</li>
-      </ul></div>
-      <div class="skill-group"><h3>3D</h3><ul class="chips">
-        <li>Three.js</li><li>3D reconstruction</li>
+      <div class="skill-group"><h3>Data</h3><ul class="chips">
+        <li>SQL</li><li>PostgreSQL</li><li>Tableau</li><li>Statistics</li>
       </ul></div>
     </section>
-  </aside>
-
-  <div class="main-col">
-    <section>
-      <h2>Profile</h2>
-      <p class="summary">Software engineer with <strong>4+ years shipping production web and mobile applications</strong>, now expanding into <strong>machine learning and data visualization</strong>. Strong foundation in React, Next.js and JavaScript, with growing expertise in ML modeling and turning complex data into clear, interactive insight. I build data-driven products with applied AI.</p>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-      <div class="entry">
-        <div class="entry-head"><h3>Machine Learning Intern <span>· Shopsense Fynd</span></h3><span class="date">Oct – Dec 2026</span></div>
-        <ul>
-          <li>Built a <strong>3D digital twin of a retail store</strong> from a LiDAR scan and photo reconstruction (Python, COLMAP, Three.js), with a web editor for fixture layouts.</li>
-          <li>Developed a <strong>CCTV calibration and YOLO tracking pipeline</strong> that maps shoppers onto the store floor plan for dwell and zone analytics.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><h3>Senior Software Engineer <span>· Tekion Corp</span></h3><span class="date">Jan 2020 – Jan 2024</span></div>
-        <ul>
-          <li>Architected and shipped consumer-facing and internal B2B web applications with <strong>React and Next.js</strong>, supporting production systems serving <strong>300+ dealerships</strong>.</li>
-          <li>Delivered consumer apps for end customers, running a coordinated go-live that rolled out to <strong>20 dealerships in a single day</strong>.</li>
-          <li>Led end-to-end UI development of a <strong>React Native mobile app</strong> from the ground up, owning implementation across two release quarters and delivering on schedule.</li>
-          <li>Engineered responsive, high-performance interfaces with HTML5, CSS3, JavaScript (ES6+) and CSS Modules, partnering with designers and product managers on pixel-perfect, cross-browser UI.</li>
-          <li>Worked with backend and API teams on large-scale systems, building a strong command of API contracts, caching strategies and data flow across distributed services.</li>
-          <li>Drove frontend engineering standards across repositories, enforcing conventions that improved maintainability and development workflows.</li>
-          <li><strong>Mentored junior developers and interns</strong> through code reviews, debugging support and structured onboarding, lifting team velocity and code quality.</li>
-          <li>Conducted <strong>200+ technical interviews</strong> over four years on the frontend hiring panel, assessing JavaScript, React, architecture and problem solving.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <div class="entry-head"><h3>Software Engineer <span>· ClientJoy</span></h3><span class="date">Apr – Dec 2019</span></div>
-        <ul>
-          <li>Designed and built responsive interfaces for web applications, translating product requirements into user-facing features.</li>
-          <li>Developed backend services and REST APIs for an <strong>e-commerce application</strong> in Laravel, contributing across the full stack from data layer to UI.</li>
-        </ul>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ================= PAGE 2 ================= -->
-<div class="page">
-  <header class="mini-head"><strong>Maulikkumar Chaudhary</strong><span>const-variable.github.io</span></header>
-
-  <aside>
     <section>
       <h2>Education</h2>
       <div class="edu">
         <div><b>PGP, AI &amp; Data Science</b><span>Jio Institute</span><em>2026 – 2027</em></div>
-        <div><b>NTU Singapore</b><span>Study abroad: AI &amp; Digital Transformation</span><em>Aug – Sep 2026</em></div>
+        <div><b>Study abroad, NTU Singapore</b><span>AI &amp; Digital Transformation</span><em>Aug – Sep 2026</em></div>
         <div><b>B.Tech, Information &amp; Communication Technology</b><span>Dhirubhai Ambani University (DA-IICT)</span><em>2019</em></div>
       </div>
-    </section>
-    <section>
-      <h2>Coursework</h2>
-      <ul class="chips">
-        <li>Machine Learning</li><li>Probability &amp; Statistics</li><li>Linear Algebra</li><li>Data Visualisation</li><li>Operating Systems</li><li>Human Computer Interaction</li><li>Database Systems</li>
-      </ul>
-    </section>
-    <section>
-      <h2>Awards</h2>
-      <ul class="plain">
-        <li><b>Amul Vidya Bhushan Award</b> · 2015<br>Recognises top-performing Class XII students across India for academic excellence.</li>
-      </ul>
     </section>
     <section>
       <h2>Languages</h2>
@@ -262,62 +206,66 @@ aside section + section { margin-top: 7mm; }
 
   <div class="main-col">
     <section>
-      <h2>Selected projects</h2>
-      <div class="projects">
-        <div class="card">
-          <h3>FloorPlan3D</h3>
-          <div class="meta">PERSONAL · OCT – NOV 2026 · LIVE DEMO</div>
-          <p>Turns a 2D floor plan into an editable, walkable 3D model. Trained detection, segmentation and classification models guarded by real-world layout rules; <b>0.93 F1</b> on doors and windows across hand-checked plans.</p>
-          <div class="stack">PyTorch · OpenCV · Three.js · FastAPI</div>
-        </div>
-        <div class="card">
-          <h3>Personalised Tax Intelligence Feed</h3>
-          <div class="meta">EY INDIA · LIVE PROJECT · JUN – AUG 2026</div>
-          <p>End-to-end platform delivering a ranked feed via a hybrid relevance engine that blends rule-based scoring with embedding similarity. Built ingestion workers, an LLM extraction pipeline and an explainable feed with real-time alerts.</p>
-          <div class="stack">LLMs · Embeddings · Full stack</div>
-        </div>
-        <div class="card">
-          <h3>Store Digital Twin</h3>
-          <div class="meta">SHOPSENSE FYND · OCT – DEC 2026</div>
-          <p>Four CCTV feeds, one 3D store: calibrated cameras and tracked shoppers across views, then replayed their paths inside a reconstructed 3D store.</p>
-          <div class="stack">Python · YOLO · COLMAP · Three.js</div>
-        </div>
-        <div class="card">
-          <h3>Retail Customer Analytics</h3>
-          <div class="meta">TABLEAU · JUN – JUL 2026</div>
-          <p>Interactive storyboard over 24 months of multi-category retail and e-commerce data, surfacing high-value segments and drivers of retention, campaign effectiveness and regional performance.</p>
-          <div class="stack">Tableau · Data storytelling</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Study abroad · NTU Singapore</h2>
+      <h2>Experience</h2>
       <div class="entry">
-        <div class="entry-head"><h3>AI &amp; Digital Transformation</h3><span class="date">Aug – Sep 2026</span></div>
+        <div class="entry-head"><h3>Machine Learning Intern <span>· Shopsense Fynd</span></h3><span class="date">Oct – Dec 2026</span></div>
         <ul>
-          <li>Built strategic and technical foundations of applied AI: how AI reshapes the way companies compete, create value and grow, plus hands-on practice across the <strong>end-to-end ML workflow</strong> from data cleaning to model evaluation.</li>
-          <li><strong>Standard Chartered Bank:</strong> sessions with AI leaders on responsible, technology-enabled decision-making in a highly regulated industry.</li>
-          <li><strong>Hyundai &amp; Atos:</strong> saw smart manufacturing on the production floor and how a global technology firm combines AI, cloud, cybersecurity and data to solve problems at scale.</li>
+          <li>Built a <strong>4-camera shopper-tracking pipeline</strong> that maps people from CCTV onto the store floor plan for dwell and zone analytics (YOLO, ByteTrack, OpenCV).</li>
+          <li>Reconstructed a <strong>3D digital twin of a retail store</strong> from a LiDAR scan and 1,064 photos, with a web editor for its 22 fixtures (COLMAP, Three.js).</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Senior Software Engineer <span>· Tekion Corp</span></h3><span class="date">Jan 2020 – Jan 2024</span></div>
+        <ul>
+          <li>Architected and shipped consumer and B2B web apps used by <strong>300+ car dealerships</strong>, co-designing APIs and caching with backend teams (React, Next.js).</li>
+          <li>Led a coordinated go-live that took consumer apps to <strong>20 dealerships in a single day</strong>.</li>
+          <li>Owned UI development of a <strong>React Native app</strong> from scratch, delivering both release quarters on schedule.</li>
+          <li>Ran <strong>200+ technical interviews</strong> on the frontend hiring panel and mentored juniors and interns through code reviews.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Software Engineer <span>· ClientJoy</span></h3><span class="date">Apr – Dec 2019</span></div>
+        <ul>
+          <li>Built REST APIs and responsive UI for an <strong>e-commerce app</strong> across the full stack (Laravel).</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Leadership</h2>
+      <h2>Projects</h2>
       <div class="entry">
-        <div class="entry-head"><h3>Student Placement Committee <span>· Member</span></h3><span class="date">2026 – present</span></div>
-        <ul><li>Organised workshops and seminars on <strong>Python, SQL, data structures and algorithms</strong> to strengthen students' technical skills and placement readiness.</li></ul>
+        <div class="entry-head"><h3>FloorPlan3D <span>· Personal, live demo</span></h3><span class="date">Oct – Nov 2026</span></div>
+        <ul>
+          <li>Built a web app that turns a 2D floor plan into a <strong>walkable 3D model</strong>, training three vision models on synthetic plans from ~17,000 layouts.</li>
+          <li>Reached <strong>0.93 F1 on doors and windows</strong> across 15 real plans, with each release gated by 443 checks (PyTorch, OpenCV).</li>
+        </ul>
       </div>
       <div class="entry">
-        <div class="entry-head"><h3>Food Committee <span>· Student representative</span></h3><span class="date">2026 – present</span></div>
-        <ul><li>Planned and finalised menus around student preferences, variety and quality, keeping daily operations running smoothly.</li></ul>
+        <div class="entry-head"><h3>Tax Intelligence Feed <span>· EY India, live project</span></h3><span class="date">Jun – Aug 2026</span></div>
+        <ul>
+          <li>Built a <strong>ranked, personalised tax-update feed</strong> blending rule scoring with embedding similarity, fed by an LLM extraction pipeline.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Retail Customer Analytics <span>· Tableau</span></h3><span class="date">Jun – Jul 2026</span></div>
+        <ul>
+          <li>Built an interactive storyboard over <strong>24 months of retail data</strong>, identifying high-value segments and drivers of retention.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Leadership &amp; awards</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>Student Placement Committee <span>· Jio Institute</span></h3><span class="date">2026 – present</span></div>
+        <ul><li>Organised workshops on <strong>Python, SQL and data structures</strong> to prepare the batch for placements.</li></ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Amul Vidya Bhushan Award <span>· Amul</span></h3><span class="date">2015</span></div>
+        <ul><li>Awarded to <strong>top-performing Class XII students across India</strong> for academic excellence.</li></ul>
       </div>
     </section>
   </div>
-  <div class="foot">References available on request</div>
 </div>
-
 </main>
 </body>
 </html>
