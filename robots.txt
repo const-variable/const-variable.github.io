@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /docs/
+Disallow: /resume/
 Allow: /
 
 Sitemap: https://const-variable.github.io/sitemap.xml
