@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Résumé | Maulik Chaudhary</title>
+<meta name="description" content="Résumé of Maulik Chaudhary: senior software engineer with 4+ years shipping React and Next.js products, now building applied AI with computer vision and 3D.">
+<link rel="canonical" href="https://const-variable.github.io/resume/">
+<meta property="og:title" content="Résumé | Maulik Chaudhary">
+<meta property="og:description" content="Senior software engineer with 4+ years shipping React and Next.js products, now building applied AI with computer vision and 3D.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://const-variable.github.io/resume/">
+<meta property="og:image" content="https://const-variable.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  Source for assets/maulik-chaudhary-resume.pdf.
+  Served at /resume/ and also the source of the PDF.
+  Edit this file, then rebuild the PDF with: node resume/build-pdf.js
+  Keep it general (no institute logos or photo) and never add a phone number.
+-->
+<style>
+@font-face { font-family: Inter; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 300 700; }
+@page { size: A4; margin: 0; }
+:root {
+  --paper: #FFFFFF; --surface: #F5F5F5; --ink: #000000; --body: #1E1E1E;
+  --muted: #595959; --line: #D9D9D9; --rose: #FF6B35; --wash: #FFE9E0;
+  --side: 64mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #D9D9D9; }
+body { font: 400 8.6pt/1.42 Inter, -apple-system, "Segoe UI", sans-serif; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+.page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper); display: grid; grid-template-columns: var(--side) 1fr; grid-template-rows: max-content max-content minmax(0, 1fr); overflow: hidden; position: relative; box-shadow: 0 2px 18px rgba(0,0,0,.18); }
+@media print { html, body { background: none; } .page { margin: 0; box-shadow: none; break-after: page; } .page:last-child { break-after: auto; } }
+
+/* Header band */
+.masthead { grid-column: 1 / -1; background: var(--ink); border-bottom: 3pt solid var(--rose); color: var(--paper); padding: 8mm 13mm 6.5mm; position: relative; overflow: hidden; }
+.masthead::after { content: ""; position: absolute; right: -22mm; top: -30mm; width: 78mm; height: 78mm; border-radius: 50%; border: 1.2pt solid rgba(255,107,53,.45); }
+.masthead::before { content: ""; position: absolute; right: 8mm; top: 14mm; width: 40mm; height: 40mm; border-radius: 50%; background: rgba(255,107,53,.16); }
+.monogram { position: absolute; right: 18mm; top: 9mm; width: 20mm; height: 20mm; border-radius: 50%; border: 1pt solid var(--rose); display: grid; place-items: center; font-weight: 600; font-size: 13pt; letter-spacing: .06em; color: var(--rose); z-index: 1; }
+.masthead h1 { margin: 0; font-size: 26pt; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.masthead h1 span { font-weight: 300; }
+.role { margin: 2.2mm 0 0; font-size: 10.5pt; color: var(--rose); font-weight: 500; letter-spacing: .01em; }
+.contact { display: grid; grid-template-columns: max-content max-content; gap: 1.4mm 9mm; margin: 3.6mm 0 0; padding: 0; list-style: none; font-size: 8.2pt; color: #D9D9D9; position: relative; z-index: 1; }
+.contact li { display: flex; align-items: center; gap: 1.6mm; }
+.contact svg { width: 3.2mm; height: 3.2mm; stroke: var(--rose); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mini-head { grid-column: 1 / -1; background: var(--ink); color: var(--paper); padding: 4.5mm 13mm; display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; }
+.mini-head strong { font-weight: 600; letter-spacing: .02em; }
+.mini-head span { color: var(--rose); font-size: 8pt; }
+
+/* Summary band */
+.summary-band { grid-column: 1 / -1; background: var(--wash); padding: 4mm 13mm; border-bottom: 1px solid var(--line); }
+.summary-band h2 { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 700; margin: 0 0 1.6mm; }
+.summary-band p { margin: 0; font-size: 8.8pt; line-height: 1.5; color: var(--body); }
+.summary-band strong { color: var(--ink); font-weight: 600; }
+.target { display: inline-block; margin-top: 2.2mm; font-size: 8pt; font-weight: 600; color: var(--ink); background: var(--rose); padding: .8mm 3mm; border-radius: 3mm; }
+
+/* Sidebar */
+aside { background: var(--surface); padding: 6mm 7mm 6mm 9mm; border-right: 1px solid var(--line); }
+aside h2, .main-col h2 { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 700; margin: 0 0 3mm; display: flex; align-items: center; gap: 2.4mm; }
+aside h2::before, .main-col h2::before { content: ""; width: 2.2mm; height: 2.2mm; background: var(--rose); border-radius: 50%; flex: none; }
+.main-col h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+aside section + section { margin-top: 5mm; }
+.stats { display: grid; gap: 2.4mm; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-left: 2.4pt solid var(--rose); border-radius: 1.6mm; padding: 2.4mm 3mm; }
+.stat b { display: block; font-size: 15pt; line-height: 1; color: var(--ink); font-weight: 700; letter-spacing: -.02em; }
+.stat span { font-size: 7.4pt; color: var(--muted); }
+.skill-group + .skill-group { margin-top: 3.2mm; }
+.skill-group h3 { margin: 0 0 1.4mm; font-size: 7.6pt; font-weight: 600; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; margin: 0; padding: 0; list-style: none; }
+.chips li { font-size: 7.2pt; padding: .7mm 2mm; border-radius: 3mm; background: var(--paper); border: 1px solid var(--line); color: var(--body); }
+.chips li.hl { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.edu { position: relative; padding-left: 4mm; border-left: 1px solid var(--rose); }
+.edu div + div { margin-top: 2.6mm; }
+.edu div::before { content: ""; position: absolute; left: -1.15mm; width: 2.1mm; height: 2.1mm; border-radius: 50%; background: var(--surface); border: 1pt solid var(--ink); margin-top: .8mm; }
+.edu b { display: block; color: var(--ink); font-weight: 600; font-size: 8.4pt; }
+.edu span { display: block; font-size: 7.6pt; }
+.edu em { font-style: normal; color: var(--muted); font-size: 7.4pt; }
+.plain { margin: 0; padding: 0; list-style: none; font-size: 7.8pt; }
+.plain li + li { margin-top: 1.6mm; }
+.plain b { color: var(--ink); font-weight: 600; }
+
+/* Main column */
+.main-col { padding: 6mm 12mm 6mm 8mm; }
+.main-col section + section { margin-top: 5mm; }
+.summary { margin: 0; font-size: 9pt; line-height: 1.55; color: var(--body); }
+.summary strong { color: var(--ink); font-weight: 600; }
+.entry + .entry { margin-top: 2.8mm; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.entry h3 { margin: 0; font-size: 9.6pt; color: var(--ink); font-weight: 600; }
+.entry h3 span { font-weight: 400; color: var(--muted); }
+.date { font-size: 7.4pt; font-weight: 600; color: var(--ink); background: var(--wash); padding: .6mm 2.2mm; border-radius: 3mm; white-space: nowrap; }
+.tag { display: inline-block; font-size: 6.8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .6mm; }
+.entry ul { margin: 1.2mm 0 0; padding: 0; list-style: none; }
+.entry li { position: relative; padding-left: 3.6mm; }
+.entry li + li { margin-top: .7mm; }
+.entry li::before { content: ""; position: absolute; left: .4mm; top: 1.9mm; width: 1.4mm; height: 1.4mm; border-radius: 50%; border: 1pt solid var(--rose); }
+.entry li strong { color: var(--ink); font-weight: 600; }
+.entry p { margin: 1.4mm 0 0; }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.card { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm 3.4mm; background: #fff; position: relative; }
+.card::before { content: ""; position: absolute; left: 0; top: 3mm; bottom: 3mm; width: 2pt; background: var(--rose); border-radius: 2pt; }
+.card h3 { margin: 0; font-size: 9pt; color: var(--ink); font-weight: 600; }
+.card .meta { font-size: 7pt; color: var(--muted); letter-spacing: .04em; margin: .4mm 0 1.4mm; }
+.card p { margin: 0; font-size: 7.9pt; line-height: 1.45; }
+.card .stack { margin-top: 1.8mm; font-size: 7pt; color: var(--ink); font-weight: 500; }
+.foot { position: absolute; bottom: 6mm; right: 12mm; font-size: 6.8pt; color: var(--muted); letter-spacing: .06em; }
+
+/* Viewer bar (screen only) */
+.viewer-bar { position: sticky; top: 0; z-index: 10; background: var(--ink); color: var(--paper); border-bottom: 1px solid rgba(255,107,53,.25); }
+.viewer-bar .inner { max-width: 210mm; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+.viewer-bar .left { display: flex; align-items: center; gap: 20px; }
+.viewer-bar .wordmark { font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+.viewer-bar .back { color: #D9D9D9; text-decoration: underline; text-decoration-color: rgba(255,107,53,.5); text-underline-offset: 3px; }
+.viewer-bar a:hover, .viewer-bar a:focus-visible { color: var(--rose); }
+.download { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 4px; background: var(--rose); color: var(--ink) !important; font-weight: 600; }
+.download:hover, .download:focus-visible { background: #FF8A5C; }
+.download svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media print { .viewer-bar { display: none; } }
+
+/* Phones and narrow windows: one readable column */
+@media screen and (max-width: 820px) {
+  body { font-size: 10.5pt; }
+  .viewer-bar .back span { display: none; }
+  .page { width: auto; height: auto; margin: 0; box-shadow: none; display: flex; flex-direction: column; overflow: visible; }
+  .page + .page { border-top: 1px solid var(--line); }
+  .masthead { padding: 28px 20px 24px; }
+  .masthead h1 { font-size: 26pt; }
+  .monogram, .masthead::before, .masthead::after { display: none; }
+  .contact { grid-template-columns: 1fr; }
+  .mini-head { display: none; }
+  .summary-band { padding: 20px; }
+  .main-col { order: 1; padding: 24px 20px; }
+  aside { order: 2; padding: 24px 20px; border-right: 0; border-top: 1px solid var(--line); }
+  .entry-head { flex-wrap: wrap; gap: 4px 12px; }
+  .projects { grid-template-columns: 1fr; }
+  .foot { position: static; padding: 0 20px 24px; text-align: right; order: 3; }
+}
+</style>
+</head>
+<body>
+
+<nav class="viewer-bar" aria-label="Résumé actions">
+  <div class="inner">
+    <div class="left">
+      <a class="wordmark" href="../">Maulik.</a>
+      <a class="back" href="../">← <span>Back to </span>Portfolio</a>
+    </div>
+    <a class="download" href="../assets/maulik-chaudhary-resume.pdf" download="Maulik-Chaudhary-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download PDF<span class="sr-only"> (2 pages, A4)</span></a>
+  </div>
+</nav>
+
+<main id="resume">
+<div class="page">
+  <header class="masthead">
+    <div class="monogram" aria-hidden="true">MC</div>
+    <h1>Maulikkumar <span>Chaudhary</span></h1>
+    <p class="role">AI Engineer · Applied Machine Learning · Full-stack Products</p>
+    <ul class="contact">
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:maulikchaudhary5@gmail.com">maulikchaudhary5@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://const-variable.github.io/">const-variable.github.io</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-5-2m10 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.4 6-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6.2 0C5.5 2.3 4.5 2.6 4.5 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 3 9c0 4.6 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><a href="https://github.com/const-variable">github.com/const-variable</a></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m5 0v-7m0 3a3 3 0 0 1 6 0v4"/><path d="M7 7h.01"/></svg><a href="https://www.linkedin.com/in/maulik-chaudhary-2b0017112/">linkedin.com/in/maulik-chaudhary</a></li>
+    </ul>
+  </header>
+
+  <section class="summary-band" aria-label="Profile">
+    <h2>Profile</h2>
+    <p><strong>4+ years as a software engineer in automotive retail software</strong>, shipping React and Next.js products used by 300+ dealerships at Tekion. Owned frontend architecture, a mobile app launch and technical hiring, bringing <strong>production discipline, API and data-flow design and mentoring</strong>. The PGP in AI &amp; Data Science added machine learning, statistics and GenAI, applied in a <strong>computer-vision internship at Fynd</strong> and a <strong>live LLM project for EY India</strong>.</p>
+    <span class="target">Seeking AI engineer and applied ML roles building data-driven products</span>
+  </section>
+
+  <aside>
+    <section>
+      <h2>Skills</h2>
+      <div class="skill-group"><h3>Machine learning &amp; AI</h3><ul class="chips">
+        <li class="hl">Python</li><li class="hl">PyTorch</li><li>OpenCV</li><li>Object detection</li><li>Tracking</li><li class="hl">LLMs</li><li>Embeddings</li><li>Semantic search</li>
+      </ul></div>
+      <div class="skill-group"><h3>Engineering</h3><ul class="chips">
+        <li class="hl">React</li><li class="hl">Next.js</li><li>JavaScript</li><li>React Native</li><li>Node.js</li><li>FastAPI</li><li>REST APIs</li><li>Three.js</li>
+      </ul></div>
+      <div class="skill-group"><h3>Data</h3><ul class="chips">
+        <li>SQL</li><li>PostgreSQL</li><li>Tableau</li><li>Statistics</li>
+      </ul></div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div><b>PGP, AI &amp; Data Science</b><span>Jio Institute</span><em>2026 – 2027</em></div>
+        <div><b>Study abroad, NTU Singapore</b><span>AI &amp; Digital Transformation</span><em>Aug – Sep 2026</em></div>
+        <div><b>B.Tech, Information &amp; Communication Technology</b><span>Dhirubhai Ambani University (DA-IICT)</span><em>2019</em></div>
+      </div>
+    </section>
+    <section>
+      <h2>Languages</h2>
+      <ul class="chips"><li>English</li><li>Hindi</li><li>Gujarati</li></ul>
+    </section>
+  </aside>
+
+  <div class="main-col">
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>Machine Learning Intern <span>· Shopsense Fynd</span></h3><span class="date">Oct – Dec 2026</span></div>
+        <ul>
+          <li>Built a <strong>4-camera shopper-tracking pipeline</strong> that maps people from CCTV onto the store floor plan for dwell and zone analytics (YOLO, ByteTrack, OpenCV).</li>
+          <li>Reconstructed a <strong>3D digital twin of a retail store</strong> from a LiDAR scan and 1,064 photos, with a web editor for its 22 fixtures (COLMAP, Three.js).</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Senior Software Engineer <span>· Tekion Corp</span></h3><span class="date">Jan 2020 – Jan 2024</span></div>
+        <ul>
+          <li>Architected and shipped consumer and B2B web apps used by <strong>300+ car dealerships</strong>, co-designing APIs and caching with backend teams (React, Next.js).</li>
+          <li>Led a coordinated go-live that took consumer apps to <strong>20 dealerships in a single day</strong>.</li>
+          <li>Owned UI development of a <strong>React Native app</strong> from scratch, delivering both release quarters on schedule.</li>
+          <li>Ran <strong>200+ technical interviews</strong> on the frontend hiring panel and mentored juniors and interns through code reviews.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Software Engineer <span>· ClientJoy</span></h3><span class="date">Apr – Dec 2019</span></div>
+        <ul>
+          <li>Built REST APIs and responsive UI for an <strong>e-commerce app</strong> across the full stack (Laravel).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>FloorPlan3D <span>· Personal, live demo</span></h3><span class="date">Oct – Nov 2026</span></div>
+        <ul>
+          <li>Built a web app that turns a 2D floor plan into a <strong>walkable 3D model</strong>, training three vision models on synthetic plans from ~17,000 layouts.</li>
+          <li>Reached <strong>0.93 F1 on doors and windows</strong> across 15 real plans, with each release gated by 443 checks (PyTorch, OpenCV).</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Tax Intelligence Feed <span>· EY India, live project</span></h3><span class="date">Jun – Aug 2026</span></div>
+        <ul>
+          <li>Built a <strong>ranked, personalised tax-update feed</strong> blending rule scoring with embedding similarity, fed by an LLM extraction pipeline.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Retail Customer Analytics <span>· Tableau</span></h3><span class="date">Jun – Jul 2026</span></div>
+        <ul>
+          <li>Built an interactive storyboard over <strong>24 months of retail data</strong>, identifying high-value segments and drivers of retention.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Leadership &amp; awards</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>Student Placement Committee <span>· Jio Institute</span></h3><span class="date">2026 – present</span></div>
+        <ul><li>Organised workshops on <strong>Python, SQL and data structures</strong> to prepare the batch for placements.</li></ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Amul Vidya Bhushan Award <span>· Amul</span></h3><span class="date">2015</span></div>
+        <ul><li>Awarded to <strong>top-performing Class XII students across India</strong> for academic excellence.</li></ul>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+</body>
+</html>
