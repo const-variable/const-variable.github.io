@@ -1,4 +1,4 @@
-/* Small life on the homepage: a cat that follows curiosity, pencil shavings that
+/* Small life on the homepage: a dog that follows curiosity, pencil shavings that
    drift down and settle, lines you can draw on the paper and a paper plane for mail.
    Everything here is decoration, so the page is complete without it. */
 (() => {
@@ -31,36 +31,40 @@
       Object.assign(item, {x: x + scrollX, y: y + scrollY, width});
       item.crumbs.forEach(crumb => placeCrumb(item, crumb));
     });
-    placeCat();
+    placeDog();
   }
 
-  /* The cat */
-  const cat = document.createElement('div');
-  cat.className = 'cat';
-  cat.innerHTML = `<svg viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-<path class="cat-tail" d="M47 58c10 2 15-4 14-11-1-6 2-9 6-8"/>
-<path class="cat-fur" d="M22 61c-4-13 0-23 7-28h13c8 5 11 16 9 28-9 1-20 1-29 0Z"/>
-<path d="M31 60c1-3 0-6-1-9M41 60c-1-3 0-6 1-9M47 44l-4 1M48.500 49l-4 .5"/>
-<g class="cat-head"><path class="cat-fur" d="M21.500 25 20 8.500l9 5.500c4-1.300 8-1.300 11.500 0L49 8l-1 17c-.5 8-6 11.500-13.200 11.500S22 33 21.500 25Z"/>
-<path d="m33 14 .4 4M36.500 14l-.2 4M18 26l-6-1M18.500 29.500l-6 1.500M51 26l6-1M50.500 29.500l6 1.500"/>
-<g class="cat-eyes"><circle cx="28.500" cy="23.500" r="2"/><circle cx="41" cy="23.500" r="2"/></g>
-<path class="cat-lids" d="M25.500 23.500c1.500 2 4.500 2 6 0M38 23.500c1.500 2 4.500 2 6 0"/>
-<path class="doodle-accent" d="M33.300 27.500h3l-1.500 1.700Z"/><path d="M34.800 29.200c-.3 2.300-3 2.600-4 1.300M34.800 29.200c.3 2.300 3 2.600 4 1.300"/></g></svg>`;
-  layer.append(cat);
-  const catArt = cat.firstElementChild;
+  /* The dog */
+  const dog = document.createElement('div');
+  dog.className = 'dog';
+  dog.innerHTML = `<svg viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+<path class="dog-tail dog-fur" d="M48 57c6-1 11-6 11-14 0-2 3-2 3.500.500 1 9-5 17-14 18"/>
+<path class="dog-fur" d="M22 61c-3-12 0-22 6-27h14c7 5 10 15 8 27-9 1-19 1-28 0Z"/>
+<path d="M31 60.500c1-4 0-7-1-10M41 60.500c-1-4 0-7 1-10M27.500 61v-2M44.500 61v-2"/>
+<path class="doodle-accent" d="M26.500 38.500c5 3 12 3 17 0M35 41v1.500"/><circle class="doodle-accent" cx="35" cy="44.500" r="2"/>
+<g class="dog-head"><path class="dog-fur" d="M22 21c0-9 6-13 13-13s13 4 13 13c0 4 1 6 0 9-2 6-7 8-13 8s-11-2-13-8c-1-3 0-5 0-9Z"/>
+<path class="dog-patch" d="M37.500 19c0-5 3-7.500 6.500-7 3 2 4 5 4 9 0 3-2 5-5 5s-5.500-3-5.500-7Z"/>
+<path class="dog-ear" d="M25 11c-5-2-10 1-12 7-1.500 5-1 10 2 11 4 1 7-4 8-10"/>
+<path class="dog-ear dog-ear--right" d="M45 11c5-2 10 1 12 7 1.500 5 1 10-2 11-4 1-7-4-8-10"/>
+<g class="dog-eyes"><circle cx="29.500" cy="20.500" r="2"/><circle cx="41" cy="20.500" r="2"/></g>
+<path class="dog-lids" d="M26.500 20.500c1.500 2 4.500 2 6 0M38 20.500c1.500 2 4.500 2 6 0"/>
+<path class="dog-tongue" d="M33.500 32.500c-.3 5 4 5 3.700 0"/>
+<path class="dog-nose" d="M32 25.500c2-1 4.500-1 6.500 0 0 2-1.700 3.300-3.300 3.300S32 27.500 32 25.500Z"/><path d="M35.300 29v2.500c-1 2-4.500 2-5.800 0M35.300 31.500c1 2 4.500 2 5.800 0"/></g></svg>`;
+  layer.append(dog);
+  const dogArt = dog.firstElementChild;
   let perch = ledges[0], hopping = false, sleepTimer, scrollTimer, hoverTimer;
-  const seatOf = item => ({x: item.x + item.width * item.seat - cat.offsetWidth / 2, y: item.y - cat.offsetHeight + 3});
+  const seatOf = item => ({x: item.x + item.width * item.seat - dog.offsetWidth / 2, y: item.y - dog.offsetHeight + 3});
   const inView = item => item.y > scrollY + 30 && item.y < scrollY + innerHeight - 10;
-  function placeCat() {
+  function placeDog() {
     const seat = seatOf(perch);
-    cat.style.left = `${seat.x}px`;
-    cat.style.top = `${seat.y}px`;
+    dog.style.left = `${seat.x}px`;
+    dog.style.top = `${seat.y}px`;
   }
   function visit(item) {
     if (item === perch || hopping) return;
     const from = seatOf(perch), to = seatOf(item), near = inView(perch);
     perch = item;
-    placeCat();
+    placeDog();
     wake();
     if (!moving()) return;
     hopping = true;
@@ -73,33 +77,37 @@
         const t = i / 12, base = dy * (1 - t), arc = 4 * t * (1 - t);
         return {transform: `translate(${dx * (1 - t)}px, ${base + arc * (peak - dy / 2)}px) rotate(${Math.sign(dx) * -9 * Math.sin(t * Math.PI * 2)}deg)`};
       });
-      motion = cat.animate(frames, {duration: 520 + Math.min(300, Math.abs(dx) * .4), easing: 'ease-in-out'});
+      motion = dog.animate(frames, {duration: 520 + Math.min(300, Math.abs(dx) * .4), easing: 'ease-in-out'});
     } else {
       // Too far to jump, so it climbs up from behind the frame.
-      cat.classList.add('is-peeking');
-      motion = catArt.animate([{transform: 'translateY(100%)'}, {transform: 'translateY(58%)', offset: .35}, {transform: 'translateY(58%)', offset: .6}, {transform: 'none'}], {duration: 1100, easing: 'ease-out'});
+      dog.classList.add('is-peeking');
+      motion = dogArt.animate([{transform: 'translateY(100%)'}, {transform: 'translateY(58%)', offset: .35}, {transform: 'translateY(58%)', offset: .6}, {transform: 'none'}], {duration: 1100, easing: 'ease-out'});
     }
     motion.finished.catch(() => {}).then(() => {
       hopping = false;
-      cat.classList.remove('is-peeking');
+      dog.classList.remove('is-peeking');
       if (!moving()) return;
       if (near) {
-        catArt.animate([{transform: 'scale(1.1, .84)'}, {transform: 'scale(.97, 1.04)'}, {transform: 'none'}], {duration: 260, easing: 'ease-out'});
+        dogArt.animate([{transform: 'scale(1.1, .84)'}, {transform: 'scale(.97, 1.04)'}, {transform: 'none'}], {duration: 260, easing: 'ease-out'});
         [...item.crumbs].forEach(crumb => lift(item, crumb, random(-1.2, 1.2), random(-2.4, -1.2)));
       }
     });
   }
   function wake() {
     clearTimeout(sleepTimer);
-    cat.classList.remove('is-asleep');
-    sleepTimer = setTimeout(() => cat.classList.add('is-asleep'), 14000);
+    dog.classList.remove('is-asleep');
+    sleepTimer = setTimeout(() => {
+      dog.classList.remove('is-happy');
+      dog.classList.add('is-asleep');
+    }, 14000);
   }
   function lookAt(x, y) {
-    const box = cat.getBoundingClientRect();
+    const box = dog.getBoundingClientRect();
     const dx = x - box.left - box.width / 2, dy = y - box.top - box.height * .37, far = Math.hypot(dx, dy) || 1;
     const pull = Math.min(1, far / 60);
-    cat.style.setProperty('--cat-x', `${(dx / far * 1.8 * pull).toFixed(2)}px`);
-    cat.style.setProperty('--cat-y', `${(dy / far * 1.4 * pull).toFixed(2)}px`);
+    dog.classList.toggle('is-happy', far < 150);
+    dog.style.setProperty('--dog-x', `${(dx / far * 1.8 * pull).toFixed(2)}px`);
+    dog.style.setProperty('--dog-y', `${(dy / far * 1.4 * pull).toFixed(2)}px`);
   }
   document.querySelectorAll('.project').forEach((card, index) => {
     const go = () => { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => visit(ledges[index + 1]), 160); };
@@ -116,14 +124,14 @@
       if (next) visit(next);
     }, 220);
   }, {passive: true});
-  cat.addEventListener('click', () => {
+  dog.addEventListener('click', () => {
     wake();
-    const purr = document.createElement('span');
-    purr.className = 'cat-purr';
-    purr.textContent = 'prrr';
-    cat.append(purr);
-    setTimeout(() => purr.remove(), 1300);
-    if (moving()) catArt.animate([{transform: 'none'}, {transform: 'scale(1.06, .92)'}, {transform: 'none'}], {duration: 240, iterations: 3});
+    const woof = document.createElement('span');
+    woof.className = 'dog-woof';
+    woof.textContent = 'woof!';
+    dog.append(woof);
+    setTimeout(() => woof.remove(), 1300);
+    if (moving()) dogArt.animate([{transform: 'none'}, {transform: 'translateY(-9px) scale(.97, 1.04)', easing: 'ease-in'}, {transform: 'scale(1.05, .93)'}, {transform: 'none'}], {duration: 330, iterations: 2});
   });
 
   /* Pencil shavings */
@@ -167,7 +175,7 @@
       setTimeout(() => old.remove(), 700);
     }
   }
-  // A settled shaving takes off again when the cursor or the cat stirs it.
+  // A settled shaving takes off again when the cursor or the dog stirs it.
   function lift(item, crumb, vx, vy) {
     item.crumbs.splice(item.crumbs.indexOf(crumb), 1);
     crumb.node.remove();
