@@ -1,6 +1,6 @@
 # Content to complete
 
-Updated 4 December 2026. Repeated TODOs on the homepage and case-study pages are grouped here.
+Updated 4 December 2026. Repeated TODOs on the case-study pages are grouped here.
 
 ## Client name
 
@@ -11,8 +11,8 @@ Updated 4 December 2026. Repeated TODOs on the homepage and case-study pages are
 - [ ] Tekion scheduling: supply a verified outcome or metric.
 - [ ] Tekion component library: supply the number of adopting teams or products.
 - [ ] Tekion React Native app: supply users reached or the app's store rating.
-- [ ] EY tax intelligence: supply a verified approximate result range for analyst triage time, relevance or another measured outcome. Update the homepage card and case study.
-- [ ] Tableau retail dashboard: supply a verified finding, measured result or decision supported. Update the homepage card and case study.
+- [ ] EY tax intelligence: supply a verified approximate result range for analyst triage time, relevance or another measured outcome. Update the case study.
+- [ ] Tableau retail dashboard: supply a verified finding, measured result or decision supported. Update the case study.
 
 ## Project links
 
@@ -31,11 +31,7 @@ The Trends store-layout image is already included. CCTV footage is not included.
 
 ## Optional items kept hidden
 
-- [ ] Testimonials: supply 1-2 approved quotes with each person's name and role. The container stays hidden until real content is available.
+- [ ] Testimonials: supply 1-2 approved quotes with each person's name and role.
 - [ ] Booking: supply a Calendly or Cal.com URL for "Book a 20-min call". The link stays hidden while the URL is missing.
-
-## Disabled notebook
-
-- [ ] Publish at least one real post before restoring the notebook section and its navigation link. This is a disabled feature rather than a visible TODO.
 
 Confirmed project roles: Maulik was the sole engineer for FloorPlan3D. Trends Store Digital Twin was a team project, with his work covering calibration, tracking, 3D reconstruction and the replay viewer.

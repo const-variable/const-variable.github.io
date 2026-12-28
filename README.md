@@ -14,27 +14,28 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 
 ## Content and files
 
-- `index.html`: hero, selected work, Fynd and Tekion experience, about and contact.
+- `index.html`: hero, four projects, a one-line-per-job history, hobbies and contact. Keep it to about 150 words: detail belongs in the case studies and the résumé.
 - `work/floorplan3d/index.html`: FloorPlan3D case study.
 - `work/trends-store-digital-twin/index.html`: Trends Store Digital Twin case study.
 - `work/ey-tax-intelligence/index.html`: EY tax intelligence case study.
 - `work/tableau-retail-dashboard/index.html`: Tableau retail dashboard case study.
-- `styles.css`: type scale, spacing, responsive layout and light/dark colours.
-- `script.js`: mobile navigation, theme/motion preferences, illustrated hobbies and email copying.
-- `avatar-sketch.js`: the outline portrait and its delayed drawing animation.
+- `styles.css`: the dotted paper, pencil type, layout and light/dark colours.
+- `script.js`: theme and motion preferences, doodle drawing, email copying and the portrait greeting.
+- `avatar-sketch.js`: draws the pencil portrait stroke by stroke and adds its reactions (eyes follow the cursor, blinks, eyebrows lift near the email links). The portrait itself is the inline SVG in `index.html`.
+- `card-scenes.js`: plays the project card drawings on hover or keyboard focus, and once on arrival on touch screens. The parts are marked with `art-*` classes in `index.html`; their timing is the inline `--d` delay and the keyframes sit at the end of `styles.css`.
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
 - `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. Its top bar links back to the portfolio and downloads the PDF. It is a one-page résumé targeted at AI engineer and applied ML roles; every point follows verb + what + scale + how + result.
 - `assets/maulik-chaudhary-resume.pdf`: the downloadable résumé, generated from `resume/index.html`. After editing the HTML, run `node resume/build-pdf.js` (needs Playwright) so the PDF matches the page. Keep it general: no institute logos, no photo and no phone number.
 - `sitemap.xml` and `robots.txt`: search indexing metadata.
 - `docs/`: the case-study copy and the two design-review prompts used for the redesign (not linked from the site; excluded in `robots.txt`).
 
-Inter and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/`, with their licence files. The Latin font is preloaded and fonts use `font-display: swap`. Font Awesome and external font services are not required.
+Architects Daughter (headings), Patrick Hand (text) and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/` with their licence files. Inter is used only by the résumé. The pencil grain on headings and drawings is the inline `#pencil` SVG filter at the top of each page, so a new page needs a copy of it. Every project picture also has its own inline `.frame` SVG, a sketched pencil frame whose viewBox matches the picture's proportions.
 
 ## Content maintenance
 
-See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Missing facts are kept as HTML comments starting with `TODO`, never as visible text. Testimonials and the call-booking link stay hidden while empty. The notebook stays disabled until there is a real post.
+See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Missing facts are kept as HTML comments starting with `TODO`, never as visible text. Testimonials and a call-booking link can be added once there is real content.
 
-FloorPlan3D's demo uses a temporary ngrok address. Update both its homepage card and case-study link if that address changes. Add a real recording at `assets/work/floorplan3d-demo.mp4` before enabling the muted looping video fallback.
+FloorPlan3D's demo uses a temporary ngrok address. Update the case-study link if that address changes. Add a real recording at `assets/work/floorplan3d-demo.mp4` before enabling the muted looping video fallback.
 
 Only publish Trends CCTV images or footage with faces blurred and client approval confirmed. The current portfolio uses the store-layout image rather than CCTV footage. The reminder also appears in the case-study source.
 
@@ -46,6 +47,6 @@ GitHub Pages serves the repository root from `master`. Pushing changes to `maste
 
 Theme follows the operating system on the first visit, then remembers an explicit choice. Reduced motion is automatic unless the visitor overrides it. Core content and links remain available without JavaScript.
 
-The hobby scenes use inline outline SVGs with finite drawing animations. Visitors can select a scene with its button or the arrow keys. The panel reserves space so the page does not jump between interests. The first illustration is visible without JavaScript and the motion setting also controls the new artwork.
+The hobby doodles are inline outline SVGs that draw once on arrival and again on hover. The long case studies show the essentials and fold the rest into "The full story".
 
 Confirmed project roles: Maulik was the sole engineer for FloorPlan3D. Trends Store Digital Twin was a team project, with his work covering calibration, tracking, 3D reconstruction and the replay viewer.
