@@ -38,7 +38,9 @@ h1 { font-size: clamp(2.1rem, 1.2rem + 3.8vw, 3.5rem); line-height: 1.25; }
 h2 { font-size: 2rem; }
 h3 { font-size: 1.375rem; }
 /* Paper tooth: graphite skips over the grain. Only on large marks, so small text stays crisp. */
-h1, h2, .project-art, .hobbies svg, .contact-doodle, .avatar-button .avatar { filter: url("#pencil"); }
+h1, h2, .project-art, .hobbies svg, .contact-doodle { filter: url("#pencil"); }
+/* The portrait's lines are thin, so the grain would break them up on low-density screens. */
+@media (min-resolution: 1.5dppx) { .avatar-button .avatar { filter: url("#pencil"); } }
 .pencil-defs { position: absolute; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { text-decoration-color: var(--tint); }
@@ -69,10 +71,6 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align
 .doodle-accent { color: var(--tint); stroke: currentColor; }
 .avatar-button { position: relative; width: 320px; height: 320px; }
 .avatar-button .avatar { display: block; width: 100%; height: 100%; color: var(--ink); overflow: visible; }
-/* On dark paper the drawing is inverted. Dark hair, beard and shirt keep a dim pencil, so they don't turn white. */
-:root[data-theme="dark"] .avatar .tone { stroke: #6F6450; }
-:root[data-theme="dark"] .avatar .face-brow { stroke: #8F8269; }
-:root[data-theme="dark"] .avatar .face-pupil { fill: var(--paper); stroke-width: 2.6; }
 .hello-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .avatar-button:hover .hello-bubble, .avatar-button:focus-visible .hello-bubble, .avatar-button.is-greeting .hello-bubble { opacity: 1; }
 
@@ -207,7 +205,7 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align
 .face-brow { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
 .is-blinking .face-pupil { transform: scaleY(.1); }
 .is-blinking .face-lid { transform: translateY(8px); }
-html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-9px); }
+html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-7px); }
 
 /* Card scenes. --d is each part's delay. card-scenes.js adds .is-playing. */
 .art-sheet { opacity: 0; }
@@ -262,6 +260,50 @@ html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-9px);
 @keyframes art-row { from { opacity: 0; transform: translate(-36px, var(--from)) scale(.12); } 40% { opacity: 1; } }
 @keyframes art-top-fill { from { fill: var(--paper); stroke: var(--ink); } }
 @keyframes art-top-line { from { stroke: var(--muted); } }
+
+/* Paper life: the dog, pencil shavings, scribbles and paper plane from paper-life.js. */
+.paper-life { position: absolute; top: 0; left: 0; width: 100%; height: 0; pointer-events: none; }
+.shavings { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.dog { position: absolute; width: clamp(46px, 5.4vw, 66px); aspect-ratio: 72 / 64; color: var(--ink); pointer-events: auto; cursor: pointer; }
+.dog svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+.dog.is-peeking { overflow: hidden; }
+.dog-fur { fill: var(--paper); }
+.dog-eyes { fill: currentColor; stroke: none; transform: translate(var(--dog-x, 0), var(--dog-y, 0)); transition: transform .12s ease-out; animation: dog-blink 5.3s infinite; }
+.dog-lids { opacity: 0; }
+.dog-tail { transform-origin: 48px 59px; animation: dog-tail 3.2s ease-in-out infinite; }
+.dog.is-happy .dog-tail { animation: dog-wag .26s ease-in-out infinite alternate; }
+.dog-ear { fill: var(--line); transform-origin: 24px 12px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.dog-ear--right { transform-origin: 46px 12px; }
+.dog.is-happy .dog-ear { transform: rotate(12deg); }
+.dog.is-happy .dog-ear--right { transform: rotate(-12deg); }
+.dog-patch { fill: var(--line); stroke: none; opacity: .7; }
+.dog-nose { fill: currentColor; }
+.dog-tongue { fill: var(--tint); opacity: 0; transition: opacity .2s; }
+.dog.is-happy .dog-tongue { opacity: 1; }
+.dog-head { transform-origin: 35px 34px; transition: transform .5s; }
+.dog.is-asleep .dog-eyes { opacity: 0; animation: none; }
+.dog.is-asleep .dog-tail { animation: none; }
+.dog.is-asleep .dog-lids { opacity: 1; }
+.dog.is-asleep .dog-head { transform: translateY(3px) rotate(-6deg); }
+.dog.is-asleep::after { content: "z z"; position: absolute; left: 82%; bottom: 72%; font-size: 1rem; line-height: 1; color: var(--muted); animation: dog-dream 3.4s ease-in-out infinite; }
+.dog-woof { position: absolute; left: 88%; bottom: 62%; line-height: 1; color: var(--tint); animation: dog-woof 1.3s ease-out both; }
+.crumb { position: absolute; width: 12px; height: 12px; margin: -10px 0 0 -6px; overflow: visible; fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: round; }
+.crumb--red { stroke: var(--tint); }
+.scribble { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.scribble path + path { transform: translate(1.2px, .9px); stroke-width: .9; opacity: .6; }
+.sky { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.sky-route { stroke: none; }
+.sky polyline { stroke: var(--tint); stroke-width: 1.4; stroke-dasharray: 5 8; }
+.sky-plane { fill: var(--paper); }
+.crumb, .scribble, .sky { transition: opacity .7s; }
+.scribble { transition-duration: 1.3s; }
+.is-leaving:is(.crumb, .scribble, .sky) { opacity: 0; }
+@keyframes dog-blink { 0%, 95%, 100% { opacity: 1; } 96%, 98% { opacity: 0; } }
+@keyframes dog-tail { 0%, 60%, 100% { transform: none; } 66%, 78%, 90% { transform: rotate(14deg); } 72%, 84% { transform: rotate(-8deg); } }
+@keyframes dog-wag { from { transform: rotate(-10deg); } to { transform: rotate(18deg); } }
+@keyframes dog-dream { 0% { opacity: 0; transform: translate(-4px, 6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px); } }
+@keyframes dog-woof { from { opacity: 0; transform: translateY(6px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
+@media print { .paper-life, .shavings, .sky { display: none; } }
 
 /* script.js sets data-motion from the visitor's choice or their system setting. */
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
