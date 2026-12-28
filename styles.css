@@ -11,18 +11,19 @@
   --line: #C4B48F;
   --tint: #A5432D;
   --wash: #E9CDB4;
+  --moss: #7D7A3E;
   --hand: "Architects Daughter", "Comic Sans MS", cursive;
   --body: "Patrick Hand", "Comic Sans MS", cursive;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --paper: #2A251E; --dot: #463E31; --edge: rgba(0, 0, 0, .3); --ink: #EADFC6; --muted: #B3A68B;
-  --line: #5A503F; --tint: #E58A68; --wash: #4C3125; color-scheme: dark;
+  --line: #5A503F; --tint: #E58A68; --wash: #4C3125; --moss: #AFAE72; color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --paper: #2A251E; --dot: #463E31; --edge: rgba(0, 0, 0, .3); --ink: #EADFC6; --muted: #B3A68B;
-    --line: #5A503F; --tint: #E58A68; --wash: #4C3125; color-scheme: dark;
+    --line: #5A503F; --tint: #E58A68; --wash: #4C3125; --moss: #AFAE72; color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
@@ -261,12 +262,19 @@ html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-7px);
 @keyframes art-top-fill { from { fill: var(--paper); stroke: var(--ink); } }
 @keyframes art-top-line { from { stroke: var(--muted); } }
 
-/* Paper life: the dog, pencil shavings, scribbles and paper plane from paper-life.js. */
+/* Paper life: the dog, leaves, scribbles and paper plane from paper-life.js. */
 .paper-life { position: absolute; top: 0; left: 0; width: 100%; height: 0; pointer-events: none; }
-.shavings { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.leaves { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .dog { position: absolute; width: clamp(46px, 5.4vw, 66px); aspect-ratio: 72 / 64; color: var(--ink); pointer-events: auto; cursor: pointer; }
 .dog svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
-.dog.is-peeking { overflow: hidden; }
+.dog-running { position: absolute; inset: 0; visibility: hidden; }
+.dog.is-running .dog-running { visibility: visible; }
+.dog.is-running .dog-sitting { visibility: hidden; }
+.dog .dog-running { transform-origin: 50% 50%; }
+.limb { stroke-width: 6.6; }
+.limb-fur { stroke: var(--paper); stroke-width: 3.4; }
+.run-ear { fill: var(--line); }
+.dog-eye { fill: currentColor; stroke: none; }
 .dog-fur { fill: var(--paper); }
 .dog-eyes { fill: currentColor; stroke: none; transform: translate(var(--dog-x, 0), var(--dog-y, 0)); transition: transform .12s ease-out; animation: dog-blink 5.3s infinite; }
 .dog-lids { opacity: 0; }
@@ -287,8 +295,9 @@ html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-7px);
 .dog.is-asleep .dog-head { transform: translateY(3px) rotate(-6deg); }
 .dog.is-asleep::after { content: "z z"; position: absolute; left: 82%; bottom: 72%; font-size: 1rem; line-height: 1; color: var(--muted); animation: dog-dream 3.4s ease-in-out infinite; }
 .dog-woof { position: absolute; left: 88%; bottom: 62%; line-height: 1; color: var(--tint); animation: dog-woof 1.3s ease-out both; }
-.crumb { position: absolute; width: 12px; height: 12px; margin: -10px 0 0 -6px; overflow: visible; fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: round; }
-.crumb--red { stroke: var(--tint); }
+.crumb { position: absolute; width: 16px; height: 16px; margin: -11px 0 0 -8px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.crumb g { transition: transform .5s ease-out; }
+.crumb-leaf { fill: currentColor; fill-opacity: .22; }
 .scribble { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
 .scribble path + path { transform: translate(1.2px, .9px); stroke-width: .9; opacity: .6; }
 .sky { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
@@ -303,7 +312,7 @@ html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-7px);
 @keyframes dog-wag { from { transform: rotate(-10deg); } to { transform: rotate(18deg); } }
 @keyframes dog-dream { 0% { opacity: 0; transform: translate(-4px, 6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px); } }
 @keyframes dog-woof { from { opacity: 0; transform: translateY(6px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
-@media print { .paper-life, .shavings, .sky { display: none; } }
+@media print { .paper-life, .leaves, .sky { display: none; } }
 
 /* script.js sets data-motion from the visitor's choice or their system setting. */
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
