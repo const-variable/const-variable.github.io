@@ -7,7 +7,7 @@
   if (!portrait) return;
   const motionAllowed = () => root.dataset.motion === 'full';
   const paths = [...portrait.querySelectorAll('path')];
-  const drawingTime = 3600;
+  const drawingTime = 2600;
   let animations = [], timer = 0;
 
   function finish() {
@@ -16,7 +16,7 @@
     animations = [];
     portrait.style.visibility = '';
   }
-  // Strokes follow the order of the paths: outline, hair, face, glasses and then clothes.
+  // Strokes follow the order of the paths: guide lines, face, hair, glasses and then clothes.
   function play(delay = 0) {
     finish();
     if (!motionAllowed() || typeof portrait.animate !== 'function') return;

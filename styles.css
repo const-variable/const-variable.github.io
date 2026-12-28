@@ -38,7 +38,9 @@ h1 { font-size: clamp(2.1rem, 1.2rem + 3.8vw, 3.5rem); line-height: 1.25; }
 h2 { font-size: 2rem; }
 h3 { font-size: 1.375rem; }
 /* Paper tooth: graphite skips over the grain. Only on large marks, so small text stays crisp. */
-h1, h2, .project-art, .hobbies svg, .contact-doodle, .avatar-button .avatar { filter: url("#pencil"); }
+h1, h2, .project-art, .hobbies svg, .contact-doodle { filter: url("#pencil"); }
+/* The portrait's lines are thin, so the grain would break them up on low-density screens. */
+@media (min-resolution: 1.5dppx) { .avatar-button .avatar { filter: url("#pencil"); } }
 .pencil-defs { position: absolute; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 a:hover, a:focus-visible { text-decoration-color: var(--tint); }
@@ -69,10 +71,6 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align
 .doodle-accent { color: var(--tint); stroke: currentColor; }
 .avatar-button { position: relative; width: 320px; height: 320px; }
 .avatar-button .avatar { display: block; width: 100%; height: 100%; color: var(--ink); overflow: visible; }
-/* On dark paper the drawing is inverted. Dark hair, beard and shirt keep a dim pencil, so they don't turn white. */
-:root[data-theme="dark"] .avatar .tone { stroke: #6F6450; }
-:root[data-theme="dark"] .avatar .face-brow { stroke: #8F8269; }
-:root[data-theme="dark"] .avatar .face-pupil { fill: var(--paper); stroke-width: 2.6; }
 .hello-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .avatar-button:hover .hello-bubble, .avatar-button:focus-visible .hello-bubble, .avatar-button.is-greeting .hello-bubble { opacity: 1; }
 
@@ -207,7 +205,7 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align
 .face-brow { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
 .is-blinking .face-pupil { transform: scaleY(.1); }
 .is-blinking .face-lid { transform: translateY(8px); }
-html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-9px); }
+html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-7px); }
 
 /* Card scenes. --d is each part's delay. card-scenes.js adds .is-playing. */
 .art-sheet { opacity: 0; }
