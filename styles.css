@@ -69,9 +69,10 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align
 .doodle-accent { color: var(--tint); stroke: currentColor; }
 .avatar-button { position: relative; width: 320px; height: 320px; }
 .avatar-button .avatar { display: block; width: 100%; height: 100%; color: var(--ink); overflow: visible; }
-/* Light pencil on dark paper would read as a negative, so at night the portrait sits on a scrap of the light sheet. */
-:root[data-theme="dark"] .avatar-button { background: #E4D7BA; border-radius: 3px; transform: rotate(1.5deg); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
-:root[data-theme="dark"] .avatar-button .avatar { color: #3A3630; }
+/* On dark paper the drawing is inverted. Dark hair, beard and shirt keep a dim pencil, so they don't turn white. */
+:root[data-theme="dark"] .avatar .tone { stroke: #6F6450; }
+:root[data-theme="dark"] .avatar .face-brow { stroke: #8F8269; }
+:root[data-theme="dark"] .avatar .face-pupil { fill: var(--paper); stroke-width: 2.6; }
 .hello-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .avatar-button:hover .hello-bubble, .avatar-button:focus-visible .hello-bubble, .avatar-button.is-greeting .hello-bubble { opacity: 1; }
 
