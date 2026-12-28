@@ -261,6 +261,39 @@ html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-7px);
 @keyframes art-top-fill { from { fill: var(--paper); stroke: var(--ink); } }
 @keyframes art-top-line { from { stroke: var(--muted); } }
 
+/* Paper life: the cat, pencil shavings, scribbles and paper plane from paper-life.js. */
+.paper-life { position: absolute; top: 0; left: 0; width: 100%; height: 0; pointer-events: none; }
+.shavings { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.cat { position: absolute; width: clamp(46px, 5.4vw, 66px); aspect-ratio: 72 / 64; color: var(--ink); pointer-events: auto; cursor: pointer; }
+.cat svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+.cat.is-peeking { overflow: hidden; }
+.cat-fur { fill: var(--paper); }
+.cat-eyes { fill: currentColor; stroke: none; transform: translate(var(--cat-x, 0), var(--cat-y, 0)); transition: transform .12s ease-out; animation: cat-blink 5.3s infinite; }
+.cat-lids { opacity: 0; }
+.cat-tail { transform-origin: 47px 58px; animation: cat-tail 3.4s ease-in-out infinite; }
+.cat-head { transform-origin: 35px 34px; transition: transform .5s; }
+.cat.is-asleep .cat-eyes { opacity: 0; animation: none; }
+.cat.is-asleep .cat-lids { opacity: 1; }
+.cat.is-asleep .cat-head { transform: translateY(3px) rotate(-6deg); }
+.cat.is-asleep::after { content: "z z"; position: absolute; left: 82%; bottom: 72%; font-size: 1rem; line-height: 1; color: var(--muted); animation: cat-dream 3.4s ease-in-out infinite; }
+.cat-purr { position: absolute; left: 88%; bottom: 62%; line-height: 1; color: var(--tint); animation: cat-purr 1.3s ease-out both; }
+.crumb { position: absolute; width: 12px; height: 12px; margin: -10px 0 0 -6px; overflow: visible; fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: round; }
+.crumb--red { stroke: var(--tint); }
+.scribble { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.scribble path + path { transform: translate(1.2px, .9px); stroke-width: .9; opacity: .6; }
+.sky { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.sky-route { stroke: none; }
+.sky polyline { stroke: var(--tint); stroke-width: 1.4; stroke-dasharray: 5 8; }
+.sky-plane { fill: var(--paper); }
+.crumb, .scribble, .sky { transition: opacity .7s; }
+.scribble { transition-duration: 1.3s; }
+.is-leaving:is(.crumb, .scribble, .sky) { opacity: 0; }
+@keyframes cat-blink { 0%, 95%, 100% { opacity: 1; } 96%, 98% { opacity: 0; } }
+@keyframes cat-tail { 50% { transform: rotate(-13deg); } }
+@keyframes cat-dream { 0% { opacity: 0; transform: translate(-4px, 6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px); } }
+@keyframes cat-purr { from { opacity: 0; transform: translateY(6px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
+@media print { .paper-life, .shavings, .sky { display: none; } }
+
 /* script.js sets data-motion from the visitor's choice or their system setting. */
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
