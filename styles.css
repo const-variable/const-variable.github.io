@@ -62,13 +62,16 @@ img { display: block; height: auto; }
 
 main > section { padding-top: 120px; }
 main > section > h2 { margin-bottom: 40px; }
-main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: 48px; padding-top: 88px; }
+main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; gap: 24px; padding-top: 64px; }
 .hero p { margin-top: 28px; font-size: 1.5rem; color: var(--muted); }
 .hero-word { position: relative; display: inline-block; }
 .hero-underline { position: absolute; left: -3%; bottom: -.17em; width: 106%; height: .32em; max-width: none; color: var(--tint); overflow: visible; pointer-events: none; }
 .doodle-accent { color: var(--tint); stroke: currentColor; }
-.avatar-button { position: relative; width: 220px; height: 220px; }
-.avatar-button .avatar { display: block; width: 100%; height: 100%; color: var(--ink); stroke-width: 3.6; overflow: visible; }
+.avatar-button { position: relative; width: 320px; height: 320px; }
+.avatar-button .avatar { display: block; width: 100%; height: 100%; color: var(--ink); overflow: visible; }
+/* Light pencil on dark paper would read as a negative, so at night the portrait sits on a scrap of the light sheet. */
+:root[data-theme="dark"] .avatar-button { background: #E4D7BA; border-radius: 3px; transform: rotate(1.5deg); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+:root[data-theme="dark"] .avatar-button .avatar { color: #3A3630; }
 .hello-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .avatar-button:hover .hello-bubble, .avatar-button:focus-visible .hello-bubble, .avatar-button.is-greeting .hello-bubble { opacity: 1; }
 
@@ -165,7 +168,7 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align
   main > section { padding-top: 88px; }
   main > section > h2 { margin-bottom: 28px; }
   main > .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 40px; }
-  .hero .avatar-button { order: -1; width: 128px; height: 128px; }
+  .hero .avatar-button { order: -1; width: 208px; height: 208px; margin-left: -8px; }
   .hero .hello-bubble { left: 0; transform: none; }
   .hero p { margin-top: 20px; font-size: 1.3125rem; }
   .projects { grid-template-columns: 1fr; gap: 48px; }
@@ -197,13 +200,13 @@ main > .hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align
 @keyframes star-spin { 40% { transform: rotate(180deg) scale(1.35); } to { transform: rotate(360deg); } }
 
 .face-gaze { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform .14s ease-out; }
-.avatar-button[data-sketch-state="complete"] .face-pupil { fill: currentColor; }
+.face-pupil { fill: currentColor; }
 .face-pupil { transform-box: fill-box; transform-origin: center; transition: transform .07s; }
 .face-lid { transition: transform .07s; }
 .face-brow { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
 .is-blinking .face-pupil { transform: scaleY(.1); }
-.is-blinking .face-lid { transform: translateY(9px); }
-html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-13px); }
+.is-blinking .face-lid { transform: translateY(8px); }
+html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-9px); }
 
 /* Card scenes. --d is each part's delay. card-scenes.js adds .is-playing. */
 .art-sheet { opacity: 0; }

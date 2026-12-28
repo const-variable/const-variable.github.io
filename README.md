@@ -21,7 +21,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `work/tableau-retail-dashboard/index.html`: Tableau retail dashboard case study.
 - `styles.css`: the dotted paper, pencil type, layout and light/dark colours.
 - `script.js`: theme and motion preferences, doodle drawing, email copying and the portrait greeting.
-- `avatar-sketch.js`: the outline portrait, its delayed drawing animation and its reactions (eyes follow the cursor, blinks, eyebrows lift near the email links).
+- `avatar-sketch.js`: draws the pencil portrait stroke by stroke and adds its reactions (eyes follow the cursor, blinks, eyebrows lift near the email links). The portrait itself is the inline SVG in `index.html`.
 - `card-scenes.js`: plays the project card drawings on hover or keyboard focus, and once on arrival on touch screens. The parts are marked with `art-*` classes in `index.html`; their timing is the inline `--d` delay and the keyframes sit at the end of `styles.css`.
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
 - `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. Its top bar links back to the portfolio and downloads the PDF. It is a one-page résumé targeted at AI engineer and applied ML roles; every point follows verb + what + scale + how + result.
