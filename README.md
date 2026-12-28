@@ -21,7 +21,8 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `work/tableau-retail-dashboard/index.html`: Tableau retail dashboard case study.
 - `styles.css`: type scale, spacing, responsive layout and light/dark colours.
 - `script.js`: mobile navigation, theme/motion preferences, illustrated hobbies and email copying.
-- `avatar-sketch.js`: the outline portrait and its delayed drawing animation.
+- `avatar-sketch.js`: the outline portrait, its delayed drawing animation and its reactions (eyes follow the cursor, blinks, eyebrows lift near the email links).
+- `card-scenes.js`: plays the project card drawings on hover or keyboard focus, and once on arrival on touch screens. The parts are marked with `art-*` classes in `index.html`; their timing is the inline `--d` delay and the keyframes sit at the end of `styles.css`.
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
 - `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. Its top bar links back to the portfolio and downloads the PDF. It is a one-page résumé targeted at AI engineer and applied ML roles; every point follows verb + what + scale + how + result.
 - `assets/maulik-chaudhary-resume.pdf`: the downloadable résumé, generated from `resume/index.html`. After editing the HTML, run `node resume/build-pdf.js` (needs Playwright) so the PDF matches the page. Keep it general: no institute logos, no photo and no phone number.

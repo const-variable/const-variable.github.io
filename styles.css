@@ -481,9 +481,6 @@ html[data-motion="reduced"] .project-card:hover .illustration { transform: none;
 @keyframes personal-bob { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-4px); } }
 @keyframes personal-turn { from { transform: rotate(-8deg); } 60% { transform: rotate(10deg); } to { transform: rotate(0); } }
 @keyframes personal-steam { 0%, 100% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-5px); opacity: .5; } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) .hero-word:hover .hero-underline { animation: personal-bob 1.8s ease-in-out 1; }
-}
 @media (max-width: 1279px) and (min-width: 1024px) {
   .interest-scene { grid-template-columns: 176px minmax(0, 1fr); gap: var(--s6); padding: var(--s4); }
   .interest-art, .hobby-illustration { width: 176px; height: 116px; }
@@ -516,3 +513,91 @@ html[data-motion="reduced"] .is-sketching .draw-line { stroke-dasharray: none; s
 html[data-motion="reduced"] .is-sketching .doodle-bob,
 html[data-motion="reduced"] .is-sketching .doodle-turn,
 html[data-motion="reduced"] .is-sketching .doodle-steam { animation: none; transform: none; opacity: 1; }
+
+/* Interactions: the drawings are alive and orange marks what just woke up.
+   Every animation ends on the static artwork and stops with the motion setting. */
+.arrow { display: inline-block; transition: transform .2s ease; }
+.read-case .arrow, .demo-link .arrow, .job-projects .arrow { margin-left: .3em; }
+.demo-link { gap: 0; }
+.social-links .arrow { margin-left: -.25em; }
+.button-primary, .button-secondary, .button-small, .copy-button, .theme-toggle, .motion-toggle { transition: transform .12s ease, background .2s, border-color .2s, color .2s; }
+html[data-motion="full"] :is(.button-primary, .button-secondary, .button-small, .copy-button, .theme-toggle, .motion-toggle):active { transform: translateY(1px) scale(.97); }
+@media (hover: hover) {
+  html[data-motion="full"] a:hover > .arrow, html[data-motion="full"] .project-card:hover .read-case .arrow { transform: translateX(4px); }
+  html[data-motion="full"] a:hover > .arrow--out { transform: translate(2px, -2px); }
+  .project-card:hover .read-case .arrow { color: var(--tint); }
+}
+.sidebar .navigation { position: relative; }
+.nav-marker { position: absolute; left: -12px; top: 0; width: 2px; height: 16px; background: var(--tint); opacity: 0; transition: transform .35s cubic-bezier(.3, 1.3, .5, 1), opacity .2s; }
+.nav-marker.is-visible { opacity: 1; }
+.sidebar .has-marker a[aria-current="location"]::before { display: none; }
+.hero-underline.is-sketching .doodle-accent { transform-box: fill-box; transform-origin: center; animation: star-spin 900ms cubic-bezier(.3, 1.4, .5, 1) 350ms both; }
+@keyframes star-spin { from { transform: rotate(0) scale(1); } 40% { transform: rotate(180deg) scale(1.35); } to { transform: rotate(360deg) scale(1); } }
+
+/* Colours must not fade inside the circle while it grows. */
+.theme-reveal *, .theme-reveal *::before, .theme-reveal *::after { transition: none !important; }
+.theme-reveal::view-transition-old(root), .theme-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-reveal::view-transition-new(root) { z-index: 1; }
+
+.face-gaze { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform .14s ease-out; }
+.avatar-button[data-sketch-state="complete"] .face-pupil { fill: currentColor; }
+.face-pupil { transform-box: fill-box; transform-origin: center; transition: transform .07s; }
+.face-lid { transition: transform .07s; }
+.face-brow { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
+.is-blinking .face-pupil { transform: scaleY(.1); }
+.is-blinking .face-lid { transform: translateY(9px); }
+html[data-motion="full"] .is-surprised .face-brow { transform: translateY(-13px); }
+
+/* Card scenes. --d is each part's delay. card-scenes.js adds .is-playing. */
+.art-sheet { opacity: 0; }
+.is-playing .art-draw { stroke-dasharray: 1 2; animation: art-draw .6s ease-out var(--d, 0ms) both; }
+.is-playing .art-fade { animation: art-fade .3s ease-out var(--d, 0ms) both; }
+.is-playing .art-rise { animation: art-rise .5s cubic-bezier(.3, 1.3, .5, 1) var(--d, 0ms) both; }
+.is-playing .art-lift { animation: art-lift .5s cubic-bezier(.3, 1.3, .5, 1) var(--d, 0ms) both; }
+.is-playing .art-pop { transform-box: fill-box; transform-origin: center; animation: art-pop .35s cubic-bezier(.3, 1.6, .5, 1) var(--d, 0ms) both; }
+.is-playing .art-grow { transform-box: fill-box; transform-origin: bottom; animation: art-grow .6s cubic-bezier(.3, 1.3, .5, 1) var(--d, 0ms) both; }
+.is-playing .art-walk { animation: art-walk 1s linear 2.1s both; }
+.is-playing .art-donut { animation: art-donut 1.1s ease-out .3s both; }
+.is-playing .art-shuffle { transform-box: fill-box; transform-origin: center; animation: art-shuffle .45s ease-in-out var(--d, 0ms) 3; }
+.is-playing .art-sheet { animation: art-sheet .75s ease-in var(--d, 0ms) both; }
+.is-playing .art-row { animation: art-row .5s cubic-bezier(.3, 1.1, .5, 1) var(--d, 0ms) both; }
+.is-playing .art-row--top rect { animation: art-top-fill .4s ease 2.3s backwards; }
+.is-playing .art-row--top .il-thick { animation: art-top-line .4s ease 2.3s backwards; }
+.is-tracking .art-cam rect, .is-tracking .art-cam .il-ink { transition: stroke .15s; }
+.is-tracking .il-ray { opacity: .2; }
+.is-tracking .il-ray.is-seeing { opacity: 1; stroke: var(--tint); }
+.is-tracking .art-cam.is-seeing rect { stroke: var(--tint); stroke-width: 2; }
+.is-tracking .art-step { opacity: 0; }
+.is-tracking .art-step.is-passed { opacity: 1; }
+@keyframes art-draw { from { stroke-dashoffset: 1.03; } to { stroke-dashoffset: 0; } }
+@keyframes art-fade { from { opacity: 0; } }
+@keyframes art-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes art-grow { from { transform: scaleY(.02); } }
+/* Skew flattens the sloped base, so a wall grows straight up from the floor line. */
+@keyframes art-rise {
+  from { opacity: 0; transform: skewY(var(--k)) scaleY(.01) skewY(calc(-1 * var(--k))); }
+  15% { opacity: 1; }
+  to { transform: skewY(var(--k)) scaleY(1) skewY(calc(-1 * var(--k))); }
+}
+@keyframes art-lift { from { opacity: 0; transform: translateY(var(--h)); } 15% { opacity: 1; } to { transform: translateY(0); } }
+@keyframes art-walk {
+  from { opacity: 0; transform: translate(-32px, 18.5px); }
+  12% { opacity: 1; }
+  20% { transform: translate(-25.6px, 13px); }
+  40% { transform: translate(-19.2px, 11.1px); }
+  60% { transform: translate(-12.8px, 5.6px); }
+  80% { transform: translate(-6.4px, 3.7px); }
+  to { transform: translate(0, 0); }
+}
+@keyframes art-donut { from { stroke-dasharray: 0 223.9; } to { stroke-dasharray: 85.7 138.2; } }
+@keyframes art-shuffle { 50% { transform: translateY(-3px) rotate(1.5deg); } }
+@keyframes art-sheet {
+  from { opacity: 0; transform: translate(96px, 92px) rotate(-6deg); }
+  20% { opacity: 1; }
+  65% { transform: translate(158px, 34px) rotate(8deg); }
+  90% { opacity: 1; }
+  to { opacity: 0; transform: translate(160px, 86px) rotate(0) scale(.6); }
+}
+@keyframes art-row { from { opacity: 0; transform: translate(-36px, var(--from)) scale(.12); } 40% { opacity: 1; } }
+@keyframes art-top-fill { from { fill: var(--paper); stroke: var(--ink); } }
+@keyframes art-top-line { from { stroke: var(--muted); } }

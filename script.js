@@ -14,7 +14,9 @@
   const themeButtons = [...document.querySelectorAll('.theme-toggle')];
   const motionButtons = [...document.querySelectorAll('.motion-toggle')];
 
+  let currentTheme;
   function applyTheme(value) {
+    currentTheme = value;
     root.dataset.theme = value;
     themeButtons.forEach(button => {
       button.setAttribute('aria-label', `Switch to ${value === 'dark' ? 'light' : 'dark'} theme`);
@@ -37,6 +39,23 @@
       finishWordmarks();
     }
   }
+  // The new theme spreads out from the icon that was pressed. Browsers without
+  // view transitions, and visitors with motion off, get an instant switch.
+  function revealTheme(button, change) {
+    if (!document.startViewTransition || !fullMotion()) { change(); return; }
+    const box = (button.querySelector('svg') || button).getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-reveal');
+    const transition = document.startViewTransition(change);
+    transition.ready.then(() => root.animate(
+      {clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]},
+      {duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)'}
+    )).catch(() => {});
+    transition.finished.finally(() => { if (!--reveals) root.classList.remove('theme-reveal'); });
+    reveals++;
+  }
+  let reveals = 0;
   const storedTheme = read('maulik-theme');
   const storedMotion = normaliseMotion(read('maulik-motion'));
   applyTheme(validTheme(storedTheme) ? storedTheme : colorMedia.matches ? 'dark' : 'light');
@@ -50,8 +69,10 @@
   }
   applyMotion(validMotion(storedMotion) ? storedMotion : motionMedia.matches ? 'reduced' : 'full');
   themeButtons.forEach(button => button.addEventListener('click', () => {
-    const value = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(value); save('maulik-theme', value);
+    // currentTheme changes at once, while a reveal applies the theme a frame later.
+    const value = currentTheme === 'dark' ? 'light' : 'dark';
+    currentTheme = value;
+    revealTheme(button, () => applyTheme(currentTheme)); save('maulik-theme', value);
   }));
   motionButtons.forEach(button => button.addEventListener('click', () => {
     const value = fullMotion() ? 'reduced' : 'full';
@@ -179,6 +200,21 @@
 
   const navLinks = [...document.querySelectorAll('.navigation a[href^="#"]')];
   const sections = [...document.querySelectorAll('main > section[id], .main-content > section[id]')];
+  // One marker slides between the sidebar links instead of jumping.
+  const sidebarNav = document.querySelector('.sidebar .navigation');
+  const navMarker = sidebarNav && document.createElement('span');
+  if (navMarker) {
+    navMarker.className = 'nav-marker';
+    navMarker.setAttribute('aria-hidden', 'true');
+    sidebarNav.append(navMarker);
+    sidebarNav.classList.add('has-marker');
+  }
+  function moveMarker() {
+    const active = sidebarNav?.querySelector('[aria-current="location"]');
+    if (!navMarker) return;
+    navMarker.classList.toggle('is-visible', Boolean(active));
+    if (active) navMarker.style.transform = `translateY(${active.offsetTop + active.offsetHeight / 2 - 8}px)`;
+  }
   let lastScrollY = window.scrollY;
   let scrollScheduled = false;
   const progress = document.querySelector('.reading-progress');
@@ -190,6 +226,7 @@
       if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    moveMarker();
     if (mobileHeader && mobileMedia.matches) {
       const focused = mobileHeader.contains(document.activeElement) && document.activeElement !== document.body;
       if (menuOpen || focused || y < 80 || y < lastScrollY - 3) mobileHeader.classList.remove('header-hidden');
@@ -272,6 +309,14 @@
     }, {threshold:0.1});
     document.querySelectorAll('.draw-on-view').forEach(el => drawingObserver.observe(el));
   }
+  // Hovering over "curiosity" draws its underline again and spins the star.
+  document.querySelectorAll('.hero-word').forEach(word => word.addEventListener('pointerenter', event => {
+    const underline = word.querySelector('.hero-underline');
+    if (event.pointerType === 'touch' || !underline || !fullMotion()) return;
+    underline.classList.remove('is-sketching');
+    underline.getBoundingClientRect(); // Restarts the drawing in the same frame.
+    underline.classList.add('is-sketching');
+  }));
   let copyTimer;
   document.querySelectorAll('.copy-button').forEach(button => button.addEventListener('click', async () => {
     const status = document.querySelector('.copy-status');
