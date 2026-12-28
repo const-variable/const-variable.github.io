@@ -29,7 +29,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `sitemap.xml` and `robots.txt`: search indexing metadata.
 - `docs/`: the case-study copy and the two design-review prompts used for the redesign (not linked from the site; excluded in `robots.txt`).
 
-Architects Daughter (headings), Patrick Hand (text) and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/` with their licence files. Inter is used only by the résumé. The pencil grain on headings and drawings is the inline `#pencil` SVG filter at the top of each page, so a new page needs a copy of it.
+Architects Daughter (headings), Patrick Hand (text) and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/` with their licence files. Inter is used only by the résumé. The pencil grain on headings and drawings is the inline `#pencil` SVG filter at the top of each page, so a new page needs a copy of it. Every project picture also has its own inline `.frame` SVG, a sketched pencil frame whose viewBox matches the picture's proportions.
 
 ## Content maintenance
 

@@ -62,7 +62,7 @@
     }), {threshold: .1});
     document.querySelectorAll('.draw-on-view').forEach(el => observer.observe(el));
   }
-  document.querySelectorAll('.hero-word, .hobbies li').forEach(el => el.addEventListener('pointerenter', event => {
+  document.querySelectorAll('.hero-word, .hobbies li, .project, .framed').forEach(el => el.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'touch') sketch(el.querySelector('.draw-on-view'));
   }));
 
