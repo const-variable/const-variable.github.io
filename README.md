@@ -33,7 +33,7 @@ Architects Daughter (headings), Patrick Hand (text) and the Sanskrit subset of T
 
 ## Content maintenance
 
-See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Missing facts are kept as HTML comments starting with `TODO`, never as visible text. Testimonials and the call-booking link stay hidden while empty. The notebook stays disabled until there is a real post.
+See [CONTENT-TODO.md](CONTENT-TODO.md) for unresolved facts, metrics, media and links. Missing facts are kept as HTML comments starting with `TODO`, never as visible text. Testimonials and a call-booking link can be added once there is real content.
 
 FloorPlan3D's demo uses a temporary ngrok address. Update the case-study link if that address changes. Add a real recording at `assets/work/floorplan3d-demo.mp4` before enabling the muted looping video fallback.
 
