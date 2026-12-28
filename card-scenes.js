@@ -78,7 +78,7 @@
   const arts = [...document.querySelectorAll('[data-art]')];
   const touch = window.matchMedia('(hover: none)');
   arts.forEach(art => {
-    const card = art.closest('.project-card, .featured-mini');
+    const card = art.closest('.project');
     card?.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') play(art); });
     card?.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) play(art); });
   });
