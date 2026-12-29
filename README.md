@@ -25,12 +25,12 @@ Open [localhost:8000](http://127.0.0.1:8000/). The local server also serves the 
 - `card-scenes.js`: plays the project card drawings on hover or keyboard focus, and once on arrival on touch screens. The parts are marked with `art-*` classes in `index.html`; their timing is the inline `--d` delay and the keyframes sit at the end of `styles.css`.
 - `paper-life.js`: adds the homepage's small moments: the dog, the falling leaves, drawing on the paper and the paper plane. It respects the motion setting, and the page is complete without it.
 - `assets/work/`: optimised project images and future recordings. Homepage cards use inline SVG illustrations themed by the CSS colour tokens; real screenshots appear on the case-study pages.
-- `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. Its top bar links back to the portfolio and downloads the PDF. It is a one-page résumé targeted at AI engineer and applied ML roles; every point follows verb + what + scale + how + result.
-- `assets/maulik-chaudhary-resume.pdf`: the downloadable résumé, generated from `resume/index.html`. After editing the HTML, run `node resume/build-pdf.js` (needs Playwright) so the PDF matches the page. Keep it general: no institute logos, no photo and no phone number.
+- `resume/index.html`: the résumé page at `/resume/`, which every Résumé link opens in a new tab. It shares `styles.css` with the rest of the site and has a Download PDF link under the name. It is a one-page résumé targeted at AI engineer and applied ML roles; every point follows verb + what + scale + how + result.
+- `assets/maulik-chaudhary-resume.pdf`: the downloadable résumé, generated from the print styles in `resume/index.html` as a plain one-column A4 page. After editing the HTML, run `node resume/build-pdf.js` (needs Playwright) so the PDF matches the page. Keep it general: no institute logos, no photo and no phone number.
 - `sitemap.xml` and `robots.txt`: search indexing metadata.
 - `docs/`: the case-study copy and the two design-review prompts used for the redesign (not linked from the site; excluded in `robots.txt`).
 
-Architects Daughter (headings), Patrick Hand (text) and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/` with their licence files. Inter is used only by the résumé. The pencil grain on headings and drawings is the inline `#pencil` SVG filter at the top of each page, so a new page needs a copy of it. Every project picture also has its own inline `.frame` SVG, a sketched pencil frame whose viewBox matches the picture's proportions.
+Architects Daughter (headings), Patrick Hand (text) and the Sanskrit subset of Tiro Devanagari are self-hosted in `assets/fonts/` with their licence files. The résumé PDF uses Arial, or Liberation Sans where Arial is not installed. The pencil grain on headings and drawings is the inline `#pencil` SVG filter at the top of each page, so a new page needs a copy of it. Every project picture also has its own inline `.frame` SVG, a sketched pencil frame whose viewBox matches the picture's proportions.
 
 ## Content maintenance
 
